@@ -1,5 +1,7 @@
 # komalog PWA版（Ver.3.18）
 
+公開URL: https://kazyy119.github.io/komalog/
+
 AndroidとiPhoneの両方に、アプリストアを通さずインストールできる形にした komalog です。
 HTTPSで公開したURLを開いてホーム画面に追加すると、アイコンからアプリとして起動でき、オフラインでも使えます。
 
