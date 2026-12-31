@@ -1,0 +1,2840 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="navy" data-mode="light" data-motion="normal" data-size="standard">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#152238">
+<meta name="mobile-web-app-capable" content="yes">
+<title>komalog Ver.3.18</title>
+<meta name="description" content="座席表・進度・記録をまとめて扱える授業支援アプリ">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="komalog">
+<style>
+  :root {
+    --primary: #152238;
+    --primary-soft: #243656;
+    --on-primary: #ffffff;
+    --accent: #e67e22;
+    --on-accent: #ffffff;
+    --accent-soft: #fdf2e9;
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-sub: #eef2f6;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #dce3ec;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --radius: 12px;
+    --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --dur: 0.22s;
+    --dur-fast: 0.14s;
+    --font-base: 14px;
+    --btn-min-h: 40px;
+    --eval-min-h: 56px;
+  }
+
+  /* 16テーマカラー（定番8 + 柑橘4 + その他4） */
+  [data-theme="navy"]     { --primary: #152238; --primary-soft: #243656; --on-primary: #ffffff; --accent: #e67e22; --on-accent: #ffffff; }
+  [data-theme="forest"]   { --primary: #1b4332; --primary-soft: #2d6a4f; --on-primary: #ffffff; --accent: #d97706; --on-accent: #ffffff; }
+  [data-theme="cobalt"]   { --primary: #1d4ed8; --primary-soft: #2563eb; --on-primary: #ffffff; --accent: #f59e0b; --on-accent: #1e293b; }
+  [data-theme="indigo"]   { --primary: #3730a3; --primary-soft: #4f46e5; --on-primary: #ffffff; --accent: #06b6d4; --on-accent: #ffffff; }
+  [data-theme="wine"]     { --primary: #6b1d2e; --primary-soft: #8f2d42; --on-primary: #ffffff; --accent: #d4a373; --on-accent: #1e293b; }
+  [data-theme="teal"]     { --primary: #0f4c5c; --primary-soft: #1b6ca8; --on-primary: #ffffff; --accent: #fb8500; --on-accent: #1e293b; }
+  [data-theme="plum"]     { --primary: #4a235a; --primary-soft: #6c3483; --on-primary: #ffffff; --accent: #e67e22; --on-accent: #ffffff; }
+  [data-theme="slate"]    { --primary: #334155; --primary-soft: #475569; --on-primary: #ffffff; --accent: #0ea5e9; --on-accent: #ffffff; }
+
+  /* 柑橘・フレッシュ系 */
+  [data-theme="lemon"]    { --primary: #facc15; --primary-soft: #fde047; --on-primary: #1e293b; --accent: #ea580c; --on-accent: #ffffff; }
+  [data-theme="honey"]    { --primary: #f59e0b; --primary-soft: #fbbf24; --on-primary: #1e293b; --accent: #b45309; --on-accent: #ffffff; }
+  [data-theme="orange"]   { --primary: #ea580c; --primary-soft: #f97316; --on-primary: #ffffff; --accent: #eab308; --on-accent: #1e293b; }
+  [data-theme="mikan"]    { --primary: #fb923c; --primary-soft: #fdba74; --on-primary: #1e293b; --accent: #c2410c; --on-accent: #ffffff; }
+
+  /* その他 */
+  [data-theme="sakura"]   { --primary: #f472b6; --primary-soft: #f9a8d4; --on-primary: #1e293b; --accent: #db2777; --on-accent: #ffffff; }
+  [data-theme="peach"]    { --primary: #fb7185; --primary-soft: #fda4af; --on-primary: #1e293b; --accent: #e11d48; --on-accent: #ffffff; }
+  [data-theme="lavender"] { --primary: #a78bfa; --primary-soft: #c4b5fd; --on-primary: #1e293b; --accent: #7c3aed; --on-accent: #ffffff; }
+  [data-theme="mint"]     { --primary: #34d399; --primary-soft: #6ee7b7; --on-primary: #1e293b; --accent: #059669; --on-accent: #ffffff; }
+
+  [data-mode="light"] {
+    --bg: #f4f6f9; --surface: #ffffff; --surface-sub: #eef2f6;
+    --text: #1e293b; --text-muted: #64748b; --border: #dce3ec;
+    --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+  [data-mode="warm"] {
+    --bg: #f6f1e7; --surface: #fffdf8; --surface-sub: #ede4d3;
+    --text: #2f261e; --text-muted: #726252; --border: #ddd0bc;
+    --shadow: 0 2px 8px rgba(72, 52, 32, 0.08);
+  }
+  [data-mode="dark"] {
+    --bg: #0f172a; --surface: #1e293b; --surface-sub: #273549;
+    --text: #f1f5f9; --text-muted: #94a3b8; --border: #334155;
+    --danger-bg: #3b1419; --ok-bg: #112e21; --warn-bg: #3a2709; --accent-soft: #3a2410;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  [data-motion="off"] { --dur: 0s; --dur-fast: 0s; }
+  [data-motion="subtle"] { --dur: 0.1s; --dur-fast: 0.07s; }
+  [data-motion="normal"] { --dur: 0.24s; --dur-fast: 0.14s; }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-os-motion="true"] { --dur: 0s; --dur-fast: 0s; }
+  }
+
+  [data-size="compact"] { --font-base: 13px; --btn-min-h: 34px; --eval-min-h: 48px; }
+  [data-size="standard"] { --font-base: 14px; --btn-min-h: 40px; --eval-min-h: 56px; }
+  [data-size="large"] { --font-base: 16px; --btn-min-h: 48px; --eval-min-h: 64px; }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html {
+    margin: 0; padding: 0;
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  body {
+    margin: 0; padding: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    font-size: var(--font-base);
+    background: var(--bg); color: var(--text);
+    overflow-x: clip;
+    overflow-y: visible;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  button, input, select, textarea { font-family: inherit; font-size: inherit; }
+  button { cursor: pointer; transition: transform var(--dur-fast) ease, background var(--dur-fast) ease, opacity var(--dur-fast) ease; }
+  button:active { transform: scale(0.97); }
+  [data-motion="off"] button:active { transform: none; }
+
+  .app-header {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--primary); color: var(--on-primary);
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+  }
+  .header-title-wrap { min-width: 0; }
+  .header-title { font-size: 16px; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .header-sub { font-size: 11px; opacity: 0.85; }
+  .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .icon-btn {
+    border: 1px solid currentColor; background: rgba(255,255,255,0.18);
+    color: var(--on-primary); border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+
+  .demo-banner {
+    background: #d97706; color: #fff; font-size: 12px; font-weight: 700;
+    padding: 7px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    position: sticky; top: 54px; z-index: 39;
+  }
+  .demo-banner button {
+    background: #fff; color: #b45309; border: none; border-radius: 999px;
+    padding: 3px 10px; font-size: 11px; font-weight: 800;
+  }
+  .update-banner {
+    background: #0284c7; color: #fff; font-size: 12px; font-weight: 700;
+    padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    position: sticky; top: 54px; z-index: 38;
+  }
+  .update-banner button {
+    background: #fff; color: #0369a1; border: none; border-radius: 999px;
+    padding: 4px 11px; font-size: 11px; font-weight: 800; white-space: nowrap;
+  }
+
+  .main-wrap { max-width: 960px; margin: 0 auto; padding: 12px 12px calc(36px + env(safe-area-inset-bottom)); overflow-x: clip; }
+  .anim-slide-right { animation: slideInRight var(--dur) cubic-bezier(.22,1,.36,1); }
+  .anim-slide-left  { animation: slideInLeft var(--dur) cubic-bezier(.22,1,.36,1); }
+  .anim-fade        { animation: fadeIn var(--dur) ease; }
+  @keyframes slideInRight { from { opacity: 0.25; transform: translateX(26px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes slideInLeft  { from { opacity: 0.25; transform: translateX(-26px); } to { opacity: 1; transform: translateX(0); } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px; margin-bottom: 12px;
+    box-shadow: var(--shadow); transition: background var(--dur) ease, border-color var(--dur) ease;
+  }
+  .card-title {
+    font-size: 14px; font-weight: 800; margin: 0 0 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .muted { color: var(--text-muted); font-size: 12px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: var(--surface-sub); color: var(--text);
+  }
+  .badge-accent { background: var(--accent); color: var(--on-accent); }
+  .badge-ok { background: var(--ok-bg); color: var(--ok); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn); }
+  .badge-danger { background: var(--danger-bg); color: var(--danger); }
+
+  .alert-banner {
+    border-radius: var(--radius); padding: 10px 12px; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-size: 12.5px; line-height: 1.4;
+  }
+  .alert-banner.warn { background: var(--warn-bg); border: 1px solid #f59e0b; color: var(--warn); }
+  .alert-banner.info { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text); }
+
+  .btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 10px; padding: 7px 12px; min-height: var(--btn-min-h);
+    font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .btn-primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+  .btn-accent { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .btn-sm { min-height: 32px; padding: 4px 10px; font-size: 12px; border-radius: 8px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  .class-picker { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .picker-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .picker-row.cols6 { grid-template-columns: repeat(6, 1fr); }
+  .pick-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 8px; padding: 6px 2px; font-size: 12px; font-weight: 700; text-align: center;
+  }
+  .pick-btn.active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-muted); }
+  .input, .select, .textarea {
+    width: 100%; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 8px; padding: 8px 10px; min-height: 38px;
+  }
+  .textarea { min-height: 76px; resize: vertical; }
+
+  .last-prog-strip {
+    background: var(--surface-sub); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 7px 10px; font-size: 12px; margin-bottom: 8px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .seat-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; padding-bottom: 8px; }
+  .seat-grid { display: grid; gap: 6px; min-width: 620px; }
+  .seat-grid.compact-fit { min-width: 0; gap: 4px; }
+  .seat-cell {
+    border: 2px solid var(--border); border-radius: 10px;
+    background: var(--surface); padding: 6px; min-height: 82px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; user-select: none;
+  }
+  .seat-grid.compact-fit .seat-cell { min-height: 54px; padding: 3px; border-radius: 7px; }
+  .seat-cell.empty { border-style: dashed; opacity: 0.55; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted); }
+  .seat-cell.absent {
+    opacity: 0.5;
+    background: repeating-linear-gradient(45deg, var(--surface-sub), var(--surface-sub) 6px, var(--surface) 6px, var(--surface) 12px);
+  }
+  .seat-cell.sub-missing { border-color: #dc2626 !important; box-shadow: inset 0 0 0 1px #dc2626; }
+  .seat-cell.sub-done { border-color: #16a34a !important; }
+  .seat-cell.sub-late { border-color: #d97706 !important; }
+  .seat-top { display: flex; align-items: center; justify-content: space-between; gap: 2px; font-size: 10.5px; color: var(--text-muted); }
+  .seat-name { font-weight: 800; font-size: 13px; line-height: 1.2; word-break: break-all; }
+  .seat-grid.compact-fit .seat-name { font-size: 10.5px; text-align: center; }
+  .seat-abs-btn { border: 1px solid var(--border); background: var(--surface-sub); color: var(--text); border-radius: 5px; font-size: 10px; padding: 1px 5px; font-weight: 700; }
+  .seat-cell.absent .seat-abs-btn { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .seat-badges { display: flex; flex-wrap: wrap; gap: 2px; font-size: 10px; }
+  .group-chip { border-radius: 999px; padding: 3px 9px; font-size: 11.5px; font-weight: 800; border: 2px solid transparent; color: #fff; }
+  .group-chip.active { outline: 2px solid var(--text); outline-offset: 1px; }
+
+  .eval-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .eval-btn {
+    min-height: var(--eval-min-h); border-radius: 12px; border: 2px solid var(--border);
+    background: var(--surface); color: var(--text); padding: 8px 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-weight: 800; text-align: left;
+  }
+  .eval-btn.plus { border-color: #16a34a; background: var(--ok-bg); }
+  .eval-btn.minus { border-color: #dc2626; background: var(--danger-bg); }
+
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .rec-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 620px; }
+  .rec-table th, .rec-table td { border-bottom: 1px solid var(--border); padding: 7px 6px; text-align: center; }
+  .rec-table th { background: var(--surface-sub); font-weight: 800; white-space: nowrap; }
+  .rec-table td.sticky-col, .rec-table th.sticky-col {
+    position: sticky; left: 0; background: var(--surface); z-index: 2; text-align: left;
+    border-right: 1px solid var(--border); min-width: 112px;
+  }
+  .rec-table th.sticky-col { background: var(--surface-sub); z-index: 3; }
+
+  /* 固定の週間時間割テーブル */
+  .week-table { width: 100%; border-collapse: separate; border-spacing: 3px; min-width: 480px; }
+  .week-table.fit-mode { min-width: 0; table-layout: fixed; border-spacing: 2px; }
+  .week-table.fit-mode th { padding: 4px 1px; font-size: 10.5px; border-radius: 6px; }
+  .week-table.fit-mode td.period-col { width: 24px; font-size: 10.5px; border-radius: 6px; }
+  .week-table.fit-mode .week-cell { padding: 3px 1px; min-height: 44px; border-radius: 6px; }
+  .week-table.fit-mode .wk-cls { font-size: 9.5px; line-height: 1.1; }
+  .week-table.fit-mode .wk-sub { font-size: 8.5px; line-height: 1.05; margin-top: 1px; }
+  .week-table.fit-mode .wk-empty { font-size: 9.5px; }
+  .week-table th {
+    background: var(--surface-sub); color: var(--text); border-radius: 8px;
+    padding: 6px 4px; font-size: 12px; font-weight: 800; text-align: center;
+  }
+  .week-table th.today-col {
+    background: var(--primary); color: var(--on-primary);
+  }
+  .week-table td.period-col {
+    background: var(--surface-sub); color: var(--text-muted); font-weight: 800;
+    font-size: 12px; text-align: center; border-radius: 8px; width: 38px;
+  }
+  .week-cell {
+    border: 1.5px solid var(--border); background: var(--surface); border-radius: 9px;
+    padding: 6px 4px; min-height: 58px; vertical-align: middle; text-align: center;
+    cursor: pointer; transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+  }
+  .week-cell.filled { border-color: var(--primary-soft); background: var(--surface-sub); }
+  .week-cell.today-col { border-color: var(--accent); background: var(--accent-soft); }
+  .week-cell .wk-cls { font-size: 12px; font-weight: 800; color: var(--text); display: block; }
+  .week-cell .wk-sub { font-size: 10.5px; color: var(--text-muted); display: block; margin-top: 2px; word-break: break-all; }
+  .week-cell .wk-empty { font-size: 11px; color: var(--text-muted); opacity: 0.55; }
+
+  .sub-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 2px; }
+  .sub-tab {
+    flex-shrink: 0; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 700;
+  }
+  .sub-tab.active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+
+  .cal-head { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 800; color: var(--text-muted); padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .cal-head .sat { color: #2563eb; }
+  .cal-head .sun { color: #dc2626; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: var(--surface); }
+  .cal-cell {
+    min-height: 78px; border-bottom: 1px solid var(--border);
+    background: var(--surface); padding: 4px 2px 3px; font-size: 11px;
+    display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+    min-width: 0; overflow: hidden; cursor: pointer;
+  }
+  .cal-cell.other { opacity: 0.35; }
+  .cal-cell.selected { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); border-radius: 6px; }
+  .cal-num { text-align: center; font-size: 11.5px; font-weight: 700; line-height: 1.4; margin-bottom: 1px; }
+  .cal-num.sat { color: #2563eb; }
+  .cal-num.sun { color: #dc2626; }
+  .cal-cell.today .cal-num span { display: inline-block; background: var(--primary); color: var(--on-primary); border-radius: 999px; min-width: 20px; padding: 0 5px; }
+  .cal-labels { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .cal-label {
+    display: block; width: 100%; font-size: 9.5px; font-weight: 700; line-height: 1.25;
+    padding: 2px 3px; border-radius: 3px; color: #ffffff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left;
+  }
+  .cal-label.override { background: #64748b; }
+  .cal-more { font-size: 9px; color: var(--text-muted); text-align: center; font-weight: 700; }
+  .cal-color-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .cal-color-opt {
+    width: 28px; height: 28px; border-radius: 999px; border: 2px solid transparent;
+    cursor: pointer; padding: 0;
+  }
+  .cal-color-opt.active { outline: 2px solid var(--text); outline-offset: 2px; }
+
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+    background: var(--surface); border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    padding: 5px 2px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+  }
+  .nav-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 10.5px; font-weight: 700; padding: 4px 0;
+  }
+  .nav-btn .ico { font-size: 18px; line-height: 1.1; }
+  .nav-btn.active { color: var(--accent); }
+
+  .fab {
+    position: fixed; right: 16px; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 48;
+    width: 54px; height: 54px; border-radius: 999px; border: none;
+    background: var(--accent); color: var(--on-accent); font-size: 28px; font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pill-overlay {
+    position: fixed; inset: 0; z-index: 47;
+    background: rgba(255,255,255,0.72); backdrop-filter: blur(4px);
+    display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end;
+    padding: 0 18px calc(140px + env(safe-area-inset-bottom));
+    gap: 8px; animation: fadeIn var(--dur) ease;
+  }
+  [data-mode="dark"] .pill-overlay { background: rgba(15,23,42,0.78); }
+  .pill-item {
+    border: 1.5px solid var(--text); background: var(--surface); color: var(--text);
+    border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 800;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+
+  .swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+  .swatch {
+    border: 2px solid var(--border); border-radius: 10px; padding: 8px 4px;
+    background: var(--surface); color: var(--text); font-size: 11px; font-weight: 800;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+  }
+  .swatch.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .swatch-dot { width: 26px; height: 26px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.1); }
+
+  .seg { display: flex; background: var(--surface-sub); border-radius: 10px; padding: 3px; gap: 3px; }
+  .seg button {
+    flex: 1; border: none; background: transparent; color: var(--text-muted);
+    border-radius: 8px; padding: 7px 6px; font-size: 12px; font-weight: 800;
+  }
+  .seg button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(15,23,42,0.55); display: flex; align-items: flex-end; justify-content: center;
+    padding: 12px; animation: fadeIn var(--dur) ease;
+  }
+  @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
+  .modal-box {
+    background: var(--surface); color: var(--text); width: 100%; max-width: 560px;
+    max-height: 88vh; overflow-y: auto; border-radius: 16px; padding: 16px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.28); animation: slideUp var(--dur) ease;
+  }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .modal-head h3 { margin: 0; font-size: 16px; }
+
+  .lock-screen {
+    position: fixed; inset: 0; z-index: 100;
+    background: var(--primary); color: var(--on-primary);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .lock-card {
+    width: 100%; max-width: 360px; background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 18px; padding: 22px;
+    text-align: center; backdrop-filter: blur(8px);
+  }
+  .lock-card input {
+    width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.22); color: inherit; font-size: 16px; text-align: center; margin: 10px 0;
+  }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    z-index: 90; background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+    max-width: 92vw; text-align: center; animation: fadeIn var(--dur-fast) ease;
+  }
+
+  .hidden { display: none !important; }
+  .motion-pop { animation: popTest 0.45s cubic-bezier(.22,1.2,.36,1); }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(18px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes popTest { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-title-wrap">
+    <div class="header-title">komalog</div>
+    <div class="header-sub" id="headerSub">Ver.3.18 オフライン対応</div>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="icon-btn" data-action="quick-lock" id="headerLockBtn">🔓 パス設定</button>
+  </div>
+</header>
+
+<div id="demoBanner" class="demo-banner hidden">
+  <span>🧪 デモ中（サンプルデータ／本番と分離）</span>
+  <div style="display:flex;gap:6px;flex-shrink:0">
+    <button type="button" data-action="reset-demo-sample">初期状態に戻す</button>
+    <button type="button" data-action="toggle-demo">本番へ戻る</button>
+  </div>
+</div>
+<div id="updateBanner" class="update-banner hidden">
+  <span id="updateBannerText">🆕 新しいバージョンが利用できます</span>
+  <div style="display:flex;gap:6px;flex-shrink:0">
+    <button type="button" data-action="apply-app-update">今すぐ更新</button>
+    <button type="button" data-action="dismiss-update" style="background:rgba(255,255,255,0.22);color:#fff">あとで</button>
+  </div>
+</div>
+
+<main class="main-wrap" id="appRoot"></main>
+
+<div id="fabSlot"></div>
+<div id="pillOverlay" class="pill-overlay hidden" data-action="close-pill"></div>
+
+<nav class="bottom-nav" id="bottomNav">
+  <button type="button" class="nav-btn active" data-action="tab" data-tab="home"><span class="ico">🏠</span><span>ホーム</span></button>
+  <button type="button" class="nav-btn" data-action="tab" data-tab="progress"><span class="ico">📖</span><span>進度</span></button>
+  <button type="button" class="nav-btn" data-action="tab" data-tab="seat"><span class="ico">🪑</span><span>座席</span></button>
+  <button type="button" class="nav-btn" data-action="tab" data-tab="record"><span class="ico">📊</span><span>記録表</span></button>
+  <button type="button" class="nav-btn" data-action="tab" data-tab="calendar"><span class="ico">📅</span><span>予定</span></button>
+  <button type="button" class="nav-btn" data-action="tab" data-tab="settings"><span class="ico">⚙️</span><span>設定</span></button>
+</nav>
+
+<div id="modalRoot"></div>
+<div id="lockScreen" class="lock-screen hidden"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const APP_VERSION = '3.18';
+  const PROD_KEY = 'sstd_prod_v3';
+  const DEMO_KEY = 'sstd_demo_v3';
+  const MODE_KEY = 'td_active_mode_v26';
+  const TAB_ORDER = ['home','progress','seat','record','calendar','settings'];
+  const DAYS = ['日','月','火','水','木','金','土'];
+  const WEEK_ORDER = ['月','火','水','木','金','土','日'];
+
+  const THEME_GROUPS = [
+    {
+      label: '定番・落ち着いた色',
+      items: [
+        { id:'navy', name:'ネイビー', color:'#152238' },
+        { id:'forest', name:'フォレスト', color:'#1b4332' },
+        { id:'cobalt', name:'コバルト', color:'#1d4ed8' },
+        { id:'indigo', name:'インディゴ', color:'#3730a3' },
+        { id:'wine', name:'ワイン', color:'#6b1d2e' },
+        { id:'teal', name:'ティール', color:'#0f4c5c' },
+        { id:'plum', name:'プラム', color:'#4a235a' },
+        { id:'slate', name:'スレート', color:'#334155' }
+      ]
+    },
+    {
+      label: '柑橘・フレッシュ系',
+      items: [
+        { id:'lemon', name:'レモン', color:'#facc15' },
+        { id:'honey', name:'ハニー', color:'#f59e0b' },
+        { id:'orange', name:'オレンジ', color:'#ea580c' },
+        { id:'mikan', name:'みかん', color:'#fb923c' }
+      ]
+    },
+    {
+      label: 'その他',
+      items: [
+        { id:'sakura', name:'さくら', color:'#f472b6' },
+        { id:'peach', name:'ピーチ', color:'#fb7185' },
+        { id:'lavender', name:'ラベンダー', color:'#a78bfa' },
+        { id:'mint', name:'ミント', color:'#34d399' }
+      ]
+    }
+  ];
+  const ALL_THEMES = THEME_GROUPS.flatMap(g => g.items);
+
+  const CUD_GROUPS = [
+    { num: 1, sym:'●', color:'#D55E00' },
+    { num: 2, sym:'▲', color:'#0072B2' },
+    { num: 3, sym:'■', color:'#009E73' },
+    { num: 4, sym:'◆', color:'#CC79A7' },
+    { num: 5, sym:'★', color:'#E69F00' },
+    { num: 6, sym:'✚', color:'#56B4E9' },
+    { num: 7, sym:'✖', color:'#6B7280' },
+    { num: 8, sym:'❖', color:'#7C3AED' }
+  ];
+  const SUBJECT_PRESETS = ['歴史総合','日本史探究','世界史探究','地理総合','公共','現代文','数学I','英語C','物理基礎','化学基礎','生物基礎','保健体育','美術','情報I','HR'];
+  const DEFAULT_EVAL_BUTTONS = [
+    { id:'ev_speak', label:'発言・発表', icon:'🙋', delta:1, active:true },
+    { id:'ev_ask', label:'質問・考察', icon:'💡', delta:2, active:true },
+    { id:'ev_coop', label:'協力', icon:'🤝', delta:1, active:true },
+    { id:'ev_phone', label:'スマホ', icon:'📱', delta:-1, active:true },
+    { id:'ev_offtask', label:'内職', icon:'📖', delta:-1, active:true },
+    { id:'ev_forgot', label:'忘れ物', icon:'🎒', delta:-1, active:false },
+    { id:'ev_skill', label:'実技+', icon:'🏅', delta:1, active:false },
+    { id:'ev_read', label:'音読+', icon:'🗣️', delta:1, active:false }
+  ];
+
+  const ALL_CLASS_IDS = [];
+  for (let g = 1; g <= 9; g++) {
+    for (let c = 1; c <= 6; c++) ALL_CLASS_IDS.push(`${g}年${c}組`);
+  }
+
+  let isDemo = false; try { isDemo = localStorage.getItem(MODE_KEY) === 'demo'; } catch {}
+  let activeTab = 'home';
+  let lastAnimClass = '';
+  let calViewMode = 'month'; // month | week
+  let weekViewMode = 'zoom'; // zoom | fit
+  let recordSubTab = 'list';
+  let recordListMode = 'summary'; // summary | session
+  let recordViewMode = 'main'; // main | sessionSeat
+  let selectedProgressSubject = '';
+  let customProgressSubject = '';
+  let seatMode = 'normal';
+  let activeGroupNum = 1;
+  let pillOpen = false;
+  let settingsPanel = 'summary';
+  let activeTestId = null;
+  let assigningStudentId = null;
+  let calYear, calMonth, selectedDateStr;
+  let undoStack = [];
+  let lockIdleTimer = null;
+  let appLocked = false;
+  let deferredInstallPrompt = null;
+  let swRegistration = null;
+  let waitingSW = null;
+  let availableUpdateVersion = null;
+  let updateDismissed = false;
+  let isCheckingUpdate = false;
+  let lastUpdateCheckMsg = '';
+  let lastUpdateCheckAt = 0;
+  let updateApplying = false;
+  const INSTALL_DISMISS_KEY = 'komalog_install_dismissed_until';
+  let pendingRecoveryPlain = null;
+  let state = null;
+
+  let today = new Date();
+  let loadWarning = '';
+  calYear = today.getFullYear();
+  calMonth = today.getMonth();
+  selectedDateStr = toDateStr(today);
+  let activeSessionDate = toDateStr(today);
+  let activeSessionPeriod = 1;
+
+  function toDateStr(d) {
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+  function uid(prefix='id') {
+    return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,7)}`;
+  }
+  function haptic(ms=18) {
+    if (state?.settings?.haptic === true && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      try { navigator.vibrate(ms); } catch {}
+    }
+  }
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+  }
+  const memStore = {};
+  let lastSaveWarnAt = 0;
+  function safeGet(key) {
+    try { return localStorage.getItem(key); } catch { return memStore[key] ?? null; }
+  }
+  // 保存成否を返す。失敗（容量超過等）は握りつぶさず、連発しない範囲で警告する。
+  function safeSet(key, val) {
+    memStore[key] = val;
+    try { localStorage.setItem(key, val); return true; } catch (err) {
+      const now = Date.now();
+      if (now - lastSaveWarnAt > 30000) {
+        lastSaveWarnAt = now;
+        try { showToast('⚠️ 端末への保存に失敗しました（容量不足の可能性）。JSONバックアップを保存してください'); } catch {}
+      }
+      return false;
+    }
+  }
+  function getStorageKey() { return isDemo ? DEMO_KEY : PROD_KEY; }
+
+  function renderUpdateBanner() {
+    const banner = document.getElementById('updateBanner');
+    const textEl = document.getElementById('updateBannerText');
+    if (!banner || !textEl) return;
+    const hasUpdate = !!(waitingSW || availableUpdateVersion);
+    banner.classList.toggle('hidden', !hasUpdate || updateDismissed);
+    if (hasUpdate) {
+      textEl.textContent = availableUpdateVersion
+        ? `🆕 Ver.${availableUpdateVersion} が利用できます（現在 Ver.${APP_VERSION}）`
+        : `🆕 新しいバージョンが利用できます（現在 Ver.${APP_VERSION}）`;
+    }
+  }
+  function isStandaloneApp() {
+    try {
+      return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    } catch { return false; }
+  }
+  function isIOSDevice() {
+    const ua = navigator.userAgent || '';
+    return /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function installGuideDismissed() {
+    const until = Number(safeGet(INSTALL_DISMISS_KEY) || 0);
+    return Number.isFinite(until) && until > Date.now();
+  }
+  function shouldShowInstallGuide() {
+    if (isStandaloneApp() || installGuideDismissed()) return false;
+    return !!deferredInstallPrompt || isIOSDevice();
+  }
+  function renderInstallBanner() {
+    if (!shouldShowInstallGuide()) return '';
+    if (deferredInstallPrompt) {
+      return `<div class="alert-banner info">
+        <div><strong>📲 アプリとしてインストールできます</strong><br><span class="muted">ホーム画面・アプリ一覧に追加してオフラインでもすぐ開けます。</span></div>
+        <div class="btn-row"><button type="button" class="btn btn-sm btn-primary" data-action="pwa-install">インストール</button><button type="button" class="btn btn-sm" data-action="dismiss-install-guide">あとで</button></div>
+      </div>`;
+    }
+    return `<div class="alert-banner info">
+      <div><strong>📲 ホーム画面に追加できます</strong><br><span class="muted">Safariの「共有」→「ホーム画面に追加」→「ウェブアプリとして開く」をオン→「追加」で、アプリとして使えます。</span></div>
+      <div class="btn-row"><button type="button" class="btn btn-sm btn-primary" data-action="show-install-guide">手順を見る</button><button type="button" class="btn btn-sm" data-action="dismiss-install-guide">あとで</button></div>
+    </div>`;
+  }
+  function openInstallGuideModal() {
+    const steps = isIOSDevice()
+      ? `<ol style="line-height:1.9;margin:0 0 10px;padding-left:22px">
+          <li>Safariでこのページを開く</li>
+          <li>「共有」ボタンをタップ（iOSのバージョンにより「…」→「共有」）</li>
+          <li>「ホーム画面に追加」をタップ（見当たらない場合はリスト最下部の「アクションを編集」から追加）</li>
+          <li>「ウェブアプリとして開く」をオンにする</li>
+          <li>「追加」をタップ</li>
+        </ol>
+        <div class="muted" style="line-height:1.6">追加後はホーム画面のアイコンから開いてください。データはそのアプリ側に保存されます。既存データを移す場合は、先にホーム画面へ追加してから、追加したアプリの中でJSONバックアップを読み込んでください。</div>`
+      : `<div class="muted" style="line-height:1.7">Chromeのメニュー（︙）から「アプリをインストール」または「ホーム画面に追加」を選んでください。</div>`;
+    openModal(`<div class="modal-head"><h3>📲 インストール手順</h3><button type="button" class="btn btn-sm" data-action="close-modal">×</button></div>${steps}`);
+  }
+  function canUseServiceWorker() {
+    return 'serviceWorker' in navigator &&
+      (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+  }
+  function watchServiceWorkerRegistration(reg) {
+    if (!reg) return;
+    if (reg.waiting && navigator.serviceWorker.controller) {
+      waitingSW = reg.waiting;
+      updateDismissed = false;
+      renderUpdateBanner();
+    }
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing;
+      if (!nw) return;
+      nw.addEventListener('statechange', () => {
+        if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+          waitingSW = nw;
+          updateDismissed = false;
+          renderUpdateBanner();
+          showToast('🆕 新しいバージョンが利用できます');
+        }
+      });
+    });
+  }
+  async function registerServiceWorker() {
+    if (!canUseServiceWorker()) return null;
+    try {
+      const reg = await navigator.serviceWorker.register('./sw.js');
+      swRegistration = reg;
+      watchServiceWorkerRegistration(reg);
+      return reg;
+    } catch (err) {
+      console.warn('Service Worker registration failed', err);
+      return null;
+    }
+  }
+  async function checkForAppUpdate(manual=false) {
+    if (!canUseServiceWorker()) {
+      lastUpdateCheckMsg = `この開き方では自動更新確認はできません（現在 Ver.${APP_VERSION}）`;
+      if (manual) { showToast('HTTPSで公開されたページ、またはインストールしたアプリから開くと更新確認できます'); render(); }
+      return;
+    }
+    if (isCheckingUpdate) return;
+    if (!manual && Date.now() - lastUpdateCheckAt < 60 * 60 * 1000) return;
+    isCheckingUpdate = true;
+    lastUpdateCheckAt = Date.now();
+    try {
+      const reg = swRegistration || await registerServiceWorker();
+      if (!reg) {
+        lastUpdateCheckMsg = '更新確認に失敗しました（通信環境をご確認ください）';
+        if (manual) { showToast(lastUpdateCheckMsg); render(); }
+        return;
+      }
+      await reg.update();
+      if (reg.waiting && navigator.serviceWorker.controller) {
+        waitingSW = reg.waiting;
+        updateDismissed = false;
+        lastUpdateCheckMsg = '新しいバージョンが利用できます';
+        renderUpdateBanner();
+        if (manual) showToast('🆕 新しいバージョンが利用できます。上部の「今すぐ更新」を押してください');
+      } else {
+        lastUpdateCheckMsg = `最新の状態です（Ver.${APP_VERSION}）`;
+        if (manual) showToast(`✅ ${lastUpdateCheckMsg}`);
+      }
+    } catch (err) {
+      lastUpdateCheckMsg = '更新確認に失敗しました（オフラインの可能性があります）';
+      if (manual) showToast(lastUpdateCheckMsg);
+    } finally {
+      isCheckingUpdate = false;
+      if (manual) render();
+    }
+  }
+  async function applyAppUpdate() {
+    if (waitingSW) {
+      showToast('最新バージョンへ更新しています…');
+      updateApplying = true;
+      waitingSW.postMessage({ type: 'SKIP_WAITING' });
+      // controllerchange で再読み込みする。来なければ念のため再読み込みする。
+      setTimeout(() => { location.reload(); }, 3000);
+      return;
+    }
+    await checkForAppUpdate(true);
+    if (!waitingSW) location.reload();
+  }
+  function getResetUndoKey() { return isDemo ? 'td_demo_reset_undo_v1' : 'td_prod_reset_undo_v1'; }
+  function saveResetUndoSnapshot(label) {
+    try {
+      const payload = { label, ts: new Date().toLocaleTimeString('ja-JP', { hour:'2-digit', minute:'2-digit' }), data: JSON.stringify(state) };
+      safeSet(getResetUndoKey(), JSON.stringify(payload));
+    } catch {}
+  }
+  function getResetUndoSnapshot() {
+    try {
+      const raw = safeGet(getResetUndoKey());
+      return raw ? JSON.parse(raw) : null;
+    } catch { return null; }
+  }
+  function clearResetUndoSnapshot() {
+    try { delete memStore[getResetUndoKey()]; localStorage.removeItem(getResetUndoKey()); } catch {}
+  }
+
+  function setTransitionAnim(dir='right') {
+    const style = state?.settings?.transition || 'slide';
+    if (state?.settings?.motion === 'off' || style === 'none') {
+      lastAnimClass = '';
+      return;
+    }
+    if (style === 'fade') lastAnimClass = 'anim-fade';
+    else lastAnimClass = dir === 'left' ? 'anim-slide-left' : 'anim-slide-right';
+  }
+
+  function createEmptyClass(rows=6, cols=6) {
+    return {
+      rows, cols, students: [], seats: Array(rows * cols).fill(null),
+      groups: {}, absences: {}, absenceCount: {}, submissions: {},
+      progress: [], memos: [], sessionLogs: {}
+    };
+  }
+
+  function createBaseState(isSample=false) {
+    const classes = {};
+    ALL_CLASS_IDS.forEach(id => { classes[id] = createEmptyClass(6, 6); });
+    return {
+      version: '3.18',
+      isSampleData: isSample,
+      hasUserReset: !isSample,
+      sampleBannerDismissed: false,
+      lastBackupAt: null,
+      selectedClass: '1年1組',
+      settings: {
+        theme: 'navy',
+        mode: 'light',
+        motion: 'normal',
+        transition: 'slide', // slide | fade | none
+        osMotionSync: true,
+        size: 'standard',
+        haptic: true,
+        syncProgressSeat: true,
+        schoolYears: 3,
+        periodStart: 1,
+        periodEnd: 6,
+        hasSat: true,
+        hasSun: false,
+        seatViewMode: 'zoom',
+        autoLockMin: 10,
+        lockOnHide: true
+      },
+      subjects: [...SUBJECT_PRESETS],
+      evalButtons: JSON.parse(JSON.stringify(DEFAULT_EVAL_BUTTONS)),
+      timetable: { 月:{}, 火:{}, 水:{}, 木:{}, 金:{}, 土:{}, 日:{} },
+      calendarOverrides: {},
+      calendarMemos: {},
+      tests: [],
+      scores: {},
+      history: [],
+      classes,
+      security: { enabled: false, salt: null, passHash: null, recoveryHash: null }
+    };
+  }
+
+  function seedSampleData(base) {
+    const surnames = ['佐藤','鈴木','高橋','田中','伊藤','渡辺','山本','中村','小林','加藤','吉田','山田','佐々木','山口','松本','井上','木村','林','斎藤','清水','山崎','森','池田','橋本','阿部','石川','山下','中島','石井','小川'];
+    const given = ['葵','陽翔','結衣','悠真','凛','蓮','芽依','樹','咲良','湊','陽菜','大翔','莉子','悠斗','美咲','朝陽','さくら','蒼','結愛','陸','彩花','悠人','琴音','海斗'];
+    const demoClasses = ['1年1組','1年2組','1年3組','2年1組','3年1組'];
+    demoClasses.forEach((cid, ci) => {
+      const cls = base.classes[cid];
+      const count = ci === 0 ? 24 : 18;
+      for (let i = 0; i < count; i++) {
+        const sid = `st_${ci}_${i+1}`;
+        const name = `${surnames[(i + ci * 5) % surnames.length]} ${given[(i + ci * 3) % given.length]}`;
+        cls.students.push({
+          id: sid, number: i + 1, name,
+          points: (i % 4 === 0 ? 2 : i % 5 === 0 ? -1 : 0),
+          memo: i === 2 ? '前方の席を希望' : ''
+        });
+        cls.seats[i] = sid;
+        cls.groups[sid] = (i % 4) + 1;
+        cls.submissions[sid] = i % 7 === 0 ? 'none' : i % 6 === 0 ? 'late' : 'done';
+        if (i === 5 && ci === 0) { cls.absences[sid] = true; cls.absenceCount[sid] = 2; }
+      }
+      cls.progress.push({
+        id: uid('pg'), date: toDateStr(today), period: (ci % 4) + 1,
+        subject: ci < 3 ? '歴史総合' : '日本史探究',
+        page: 112 + ci * 3, note: ci === 0 ? '世界恐慌の背景' : '満州事変と国際連盟',
+        story: ci === 0 ? '靴磨きの少年のエピソード' : '当時の新聞記事を紹介'
+      });
+      cls.memos.push({
+        id: uid('cm'), text: ci === 0 ? '班での発表が活発。ワーク回収は金曜まで。' : '資料読み取りの時間を多めに取る。',
+        pinned: ci === 0, createdAt: toDateStr(today)
+      });
+    });
+
+    base.timetable['月'] = { 1:{classId:'1年1組',subject:'歴史総合'}, 3:{classId:'1年2組',subject:'歴史総合'} };
+    base.timetable['火'] = { 2:{classId:'2年1組',subject:'日本史探究'}, 4:{classId:'1年3組',subject:'歴史総合'} };
+    base.timetable['水'] = { 1:{classId:'3年1組',subject:'日本史探究'}, 2:{classId:'1年1組',subject:'歴史総合'} };
+    base.timetable['木'] = { 2:{classId:'1年2組',subject:'歴史総合'}, 5:{classId:'1年3組',subject:'歴史総合'} };
+    base.timetable['金'] = { 1:{classId:'1年1組',subject:'歴史総合'}, 3:{classId:'2年1組',subject:'日本史探究'} };
+
+    const t1 = { id:'t_1_mid', grade:1, name:'1学期中間', maxScore:100, targetAvg:65 };
+    const t2 = { id:'t_1_fin', grade:1, name:'1学期期末', maxScore:100, targetAvg:68 };
+    base.tests.push(t1, t2);
+    base.scores[t1.id] = {}; base.scores[t2.id] = {};
+    ['1年1組','1年2組','1年3組'].forEach((cid, ci) => {
+      base.classes[cid].students.forEach((st, i) => {
+        base.scores[t1.id][st.id] = { score: 48 + ((i * 11 + ci * 7) % 45), absent: false };
+        base.scores[t2.id][st.id] = { score: i === 4 && ci === 0 ? null : 50 + ((i * 9 + ci * 5) % 46), absent: i === 4 && ci === 0 };
+      });
+    });
+    const yest = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+    const todayS = toDateStr(today);
+    const yestS = toDateStr(yest);
+    const c11 = base.classes['1年1組'];
+    c11.sessionLogs[getSessionKey(yestS, 2)] = {
+      date: yestS, period: 2,
+      attendance: { 'st_0_6': 'absent', 'st_0_3': 'early' },
+      submissions: { 'st_0_1': 'done', 'st_0_2': 'done', 'st_0_3': 'late' }
+    };
+    c11.sessionLogs[getSessionKey(todayS, 1)] = {
+      date: todayS, period: 1,
+      attendance: { 'st_0_6': 'absent', 'st_0_9': 'late' },
+      submissions: { 'st_0_1': 'done', 'st_0_2': 'done' }
+    };
+    base.history.push(
+      { id: uid('h'), date: todayS, period: 1, ts: '09:15', classId: '1年1組', studentId: 'st_0_1', studentName: c11.students[0].name, btnId: 'ev_speak', label: '発言・発表', icon: '🙋', delta: 1 },
+      { id: uid('h'), date: yestS, period: 2, ts: '10:20', classId: '1年1組', studentId: 'st_0_5', studentName: c11.students[4].name, btnId: 'ev_ask', label: '質問・考察', icon: '💡', delta: 2 }
+    );
+    base.calendarMemos[todayS] = [{ id: uid('km'), text: 'プリント30部印刷（1年1組）' }];
+    return base;
+  }
+
+  function normalizeClass(rawCls) {
+    const empty = createEmptyClass(6, 6);
+    if (!rawCls || typeof rawCls !== 'object' || Array.isArray(rawCls)) return empty;
+    const clampInt = (v, lo, hi, def) => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n >= lo ? Math.min(hi, n) : def; };
+    const rows = clampInt(rawCls.rows, 1, 12, 6);
+    const cols = clampInt(rawCls.cols, 1, 10, 6);
+    const total = rows * cols;
+    const seenIds = new Set();
+    const students = Array.isArray(rawCls.students)
+      ? rawCls.students.filter(x => x && typeof x === 'object').map((x, i) => {
+          let id = (typeof x.id === 'string' && x.id) ? x.id : uid('st');
+          if (seenIds.has(id)) id = uid('st');
+          seenIds.add(id);
+          return { id, number: Number(x.number) || (i + 1), name: String(x.name ?? ''), points: Number(x.points) || 0, memo: String(x.memo ?? '') };
+        })
+      : [];
+    const validIds = new Set(students.map(x => x.id));
+    const seated = new Set();
+    const seats = (Array.isArray(rawCls.seats) ? rawCls.seats.slice(0, total) : []).map(id => {
+      if (typeof id !== 'string' || !validIds.has(id) || seated.has(id)) return null;
+      seated.add(id); return id;
+    });
+    while (seats.length < total) seats.push(null);
+    const pickMap = (obj, valid) => {
+      const out = {};
+      if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+        Object.entries(obj).forEach(([k, v]) => { if (validIds.has(k) && valid(v)) out[k] = v; });
+      }
+      return out;
+    };
+    const groups = pickMap(rawCls.groups, v => Number.isInteger(Number(v)) && Number(v) >= 1 && Number(v) <= 8);
+    Object.keys(groups).forEach(k => { groups[k] = Number(groups[k]); });
+    const progress = Array.isArray(rawCls.progress)
+      ? rawCls.progress.filter(p => p && typeof p === 'object').map(p => ({
+          id: (typeof p.id === 'string' && p.id) ? p.id : uid('pg'),
+          date: String(p.date ?? ''), period: Number(p.period) || 1,
+          subject: String(p.subject ?? ''), page: String(p.page ?? ''),
+          note: String(p.note ?? ''), story: String(p.story ?? '')
+        }))
+      : [];
+    let memos = [];
+    if (Array.isArray(rawCls.memos)) {
+      memos = rawCls.memos.filter(m => m && typeof m === 'object').map(m => ({
+        id: (typeof m.id === 'string' && m.id) ? m.id : uid('cm'), text: String(m.text ?? ''), pinned: !!m.pinned, createdAt: String(m.createdAt ?? '')
+      }));
+    } else if (typeof rawCls.memos === 'string' && rawCls.memos.trim()) {
+      memos = [{ id: uid('cm'), text: rawCls.memos.trim(), pinned: false, createdAt: '' }];
+    }
+    const sessionLogs = {};
+    if (rawCls.sessionLogs && typeof rawCls.sessionLogs === 'object' && !Array.isArray(rawCls.sessionLogs)) {
+      Object.entries(rawCls.sessionLogs).forEach(([key, sess]) => {
+        if (!sess || typeof sess !== 'object' || Array.isArray(sess)) return;
+        const [kDate, kPeriod] = String(key).split('|');
+        sessionLogs[key] = {
+          date: String(sess.date || kDate || ''), period: Number(sess.period) || Number(kPeriod) || 1,
+          attendance: pickMap(sess.attendance, v => ['present','absent','late','early'].includes(v)),
+          submissions: pickMap(sess.submissions, v => ['done','late','none'].includes(v))
+        };
+      });
+    }
+    return {
+      rows, cols, students, seats, groups,
+      absences: pickMap(rawCls.absences, v => v === true),
+      absenceCount: pickMap(rawCls.absenceCount, v => Number.isFinite(Number(v)) && Number(v) >= 0),
+      submissions: pickMap(rawCls.submissions, v => ['done','late','none'].includes(v)),
+      progress, memos, sessionLogs
+    };
+  }
+
+  function normalizeState(parsed) {
+    const base = createBaseState(false);
+    if (!parsed || typeof parsed !== 'object') return base;
+    parsed.settings = Object.assign({}, base.settings, (parsed.settings && typeof parsed.settings === 'object') ? parsed.settings : {});
+    parsed.security = Object.assign({}, base.security, (parsed.security && typeof parsed.security === 'object') ? parsed.security : {});
+    parsed.settings.lockOnHide = true;
+    if (![3,6,9].includes(Number(parsed.settings.schoolYears))) parsed.settings.schoolYears = 3;
+    if (![0,1].includes(Number(parsed.settings.periodStart))) parsed.settings.periodStart = 1;
+    if (![5,6,7,8].includes(Number(parsed.settings.periodEnd))) parsed.settings.periodEnd = 6;
+    if (typeof parsed.settings.hasSat !== 'boolean') parsed.settings.hasSat = true;
+    if (typeof parsed.settings.hasSun !== 'boolean') parsed.settings.hasSun = false;
+    if (typeof parsed.selectedClass !== 'string' || !parsed.selectedClass.includes('年')) parsed.selectedClass = '1年1組';
+    if (!Array.isArray(parsed.subjects) || !parsed.subjects.length) parsed.subjects = [...SUBJECT_PRESETS];
+    if (!Array.isArray(parsed.evalButtons) || !parsed.evalButtons.length) parsed.evalButtons = base.evalButtons;
+    const rawClasses = (parsed.classes && typeof parsed.classes === 'object') ? parsed.classes : {};
+    const classes = {};
+    new Set([...ALL_CLASS_IDS, ...Object.keys(rawClasses)]).forEach(cid => {
+      classes[cid] = normalizeClass(rawClasses[cid]);
+    });
+    parsed.classes = classes;
+    if (!parsed.classes[parsed.selectedClass]) parsed.selectedClass = '1年1組';
+    if (!parsed.timetable || typeof parsed.timetable !== 'object') parsed.timetable = base.timetable;
+    WEEK_ORDER.forEach(d => { if (!parsed.timetable[d] || typeof parsed.timetable[d] !== 'object') parsed.timetable[d] = {}; });
+    if (!parsed.calendarOverrides || typeof parsed.calendarOverrides !== 'object') parsed.calendarOverrides = {};
+    if (!parsed.calendarMemos || typeof parsed.calendarMemos !== 'object') parsed.calendarMemos = {};
+    if (!Array.isArray(parsed.tests)) parsed.tests = [];
+    parsed.tests = parsed.tests.filter(t => t && typeof t === 'object').map(t => ({
+      id: (typeof t.id === 'string' && t.id) ? t.id : uid('tst'),
+      grade: Number(t.grade) || 1, name: String(t.name ?? 'テスト'),
+      maxScore: Number(t.maxScore) > 0 ? Number(t.maxScore) : 100,
+      targetAvg: Number(t.targetAvg) || 65
+    }));
+    if (!parsed.scores || typeof parsed.scores !== 'object' || Array.isArray(parsed.scores)) parsed.scores = {};
+    if (!Array.isArray(parsed.history)) parsed.history = [];
+    parsed.history = parsed.history.filter(h => h && typeof h === 'object');
+    // 設定値の検証（不正値は既定値へ）
+    const stg = parsed.settings;
+    if (!ALL_THEMES.some(t => t.id === stg.theme)) stg.theme = 'navy';
+    if (!['light','warm','dark'].includes(stg.mode)) stg.mode = 'light';
+    if (!['off','subtle','normal'].includes(stg.motion)) stg.motion = 'normal';
+    if (!['slide','fade','none'].includes(stg.transition)) stg.transition = 'slide';
+    if (!['compact','standard','large'].includes(stg.size)) stg.size = 'standard';
+    if (!['zoom','fit'].includes(stg.seatViewMode)) stg.seatViewMode = 'zoom';
+    if (![0,5,10,30].includes(Number(stg.autoLockMin))) stg.autoLockMin = 10;
+    ['haptic','osMotionSync','syncProgressSeat'].forEach(k => { if (typeof stg[k] !== 'boolean') stg[k] = base.settings[k]; });
+    parsed.subjects = [...new Set(parsed.subjects.map(x => String(x).trim()).filter(Boolean))];
+    if (!parsed.subjects.length) parsed.subjects = [...SUBJECT_PRESETS];
+    parsed.evalButtons = parsed.evalButtons.filter(b => b && typeof b === 'object').map(b => ({
+      id: (typeof b.id === 'string' && b.id) ? b.id : uid('ev'),
+      label: String(b.label ?? ''), icon: String(b.icon ?? '✨'),
+      delta: Number(b.delta) || 0, active: b.active !== false
+    }));
+    if (!parsed.evalButtons.length) parsed.evalButtons = base.evalButtons;
+    // 時間割・上書きのスロット検証
+    const cleanSlots = (obj) => {
+      const out = {};
+      if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+        Object.entries(obj).forEach(([p, slot]) => {
+          if (slot && typeof slot === 'object' && typeof slot.classId === 'string' && slot.classId) {
+            out[p] = { classId: slot.classId, subject: String(slot.subject ?? '') };
+          }
+        });
+      }
+      return out;
+    };
+    WEEK_ORDER.forEach(d => { parsed.timetable[d] = cleanSlots(parsed.timetable[d]); });
+    Object.keys(parsed.calendarOverrides).forEach(ds => {
+      const ov = parsed.calendarOverrides[ds];
+      if (!ov || typeof ov !== 'object' || Array.isArray(ov)) { delete parsed.calendarOverrides[ds]; return; }
+      parsed.calendarOverrides[ds] = { code: String(ov.code ?? ''), periods: cleanSlots(ov.periods) };
+    });
+    Object.keys(parsed.calendarMemos).forEach(ds => {
+      const arr = parsed.calendarMemos[ds];
+      if (!Array.isArray(arr)) { delete parsed.calendarMemos[ds]; return; }
+      parsed.calendarMemos[ds] = arr.filter(m => m && typeof m === 'object').map(m => ({
+        id: (typeof m.id === 'string' && m.id) ? m.id : uid('km'),
+        text: String(m.text ?? ''),
+        color: /^#[0-9a-fA-F]{6}$/.test(String(m.color || '')) ? String(m.color) : '#1e293b'
+      }));
+    });
+    parsed.version = APP_VERSION;
+    return parsed;
+  }
+
+  function loadState() {
+    const key = getStorageKey();
+    const raw = safeGet(key);
+    if (raw === null) {
+      const fresh = seedSampleData(createBaseState(true));
+      safeSet(key, JSON.stringify(fresh));
+      return fresh;
+    }
+    try {
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('invalid state');
+      return normalizeState(parsed);
+    } catch {
+      // 壊れた生データを別キーへ退避してから初期化する（上書きで失わない）
+      const backupKey = `${key}_corrupt_${new Date().toISOString().replace(/[:.]/g, '-')}`;
+      const backedUp = safeSet(backupKey, raw);
+      loadWarning = backedUp
+        ? '保存データが壊れていたため、元のデータを退避して初期状態で開きました。JSONバックアップがあれば復元してください'
+        : '保存データが壊れていたため初期状態で開きました。JSONバックアップがあれば復元してください';
+      const fresh = seedSampleData(createBaseState(true));
+      safeSet(key, JSON.stringify(fresh));
+      return fresh;
+    }
+  }
+
+  function saveState() { return safeSet(getStorageKey(), JSON.stringify(state)); }
+
+  function applyAppearance() {
+    const root = document.documentElement;
+    root.dataset.theme = state.settings.theme || 'navy';
+    root.dataset.mode = state.settings.mode || 'light';
+    root.dataset.motion = state.settings.motion || 'normal';
+    root.dataset.osMotion = state.settings.osMotionSync ? 'true' : 'false';
+    root.dataset.size = state.settings.size || 'standard';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const tObj = ALL_THEMES.find(t => t.id === state.settings.theme);
+    if (metaTheme && tObj) metaTheme.setAttribute('content', tObj.color);
+
+    const lockBtn = document.getElementById('headerLockBtn');
+    if (isDemo) lockBtn.textContent = '🧪 デモ中';
+    else if (state.security.enabled) lockBtn.textContent = '🔒 ロック';
+    else lockBtn.textContent = '🔓 パス設定';
+
+    document.getElementById('demoBanner').classList.toggle('hidden', !isDemo);
+    renderUpdateBanner();
+    document.getElementById('headerSub').textContent = `${getEffectiveClass(activeTab)} ・ Ver.3.18 オフライン`;
+  }
+
+  function getEffectiveClass(tab=activeTab) {
+    const syncOn = state?.settings?.syncProgressSeat !== false;
+    if (syncOn) return state.selectedClass || '1年1組';
+    if (tab === 'progress') return state.progressClass || state.selectedClass || '1年1組';
+    if (tab === 'seat') return state.seatClass || state.selectedClass || '1年1組';
+    return state.selectedClass || '1年1組';
+  }
+  function setEffectiveClass(cid, tab=activeTab) {
+    const syncOn = state?.settings?.syncProgressSeat !== false;
+    if (syncOn) {
+      state.selectedClass = cid;
+      state.progressClass = cid;
+      state.seatClass = cid;
+    } else if (tab === 'progress') {
+      state.progressClass = cid;
+    } else if (tab === 'seat') {
+      state.seatClass = cid;
+    } else {
+      state.selectedClass = cid;
+    }
+  }
+  function getActiveClass(tab=activeTab) {
+    const cid = getEffectiveClass(tab);
+    if (!state.classes[cid]) state.classes[cid] = createEmptyClass(6, 6);
+    return state.classes[cid];
+  }
+
+  function getDataCounts() {
+    let students = 0, seats = 0, progresses = 0, memos = 0;
+    const ids = new Set([...ALL_CLASS_IDS, ...Object.keys(state.classes || {})]);
+    ids.forEach(cid => {
+      const c = state.classes[cid];
+      if (!c) return;
+      students += (c.students || []).length;
+      seats += (c.seats || []).filter(Boolean).length;
+      progresses += (c.progress || []).length;
+      memos += (c.memos || []).length;
+    });
+    const ttCount = Object.values(state.timetable || {}).reduce((acc, d) => acc + Object.keys(d || {}).length, 0);
+    return { students, seats, progresses, memos, tests: (state.tests||[]).length, history: (state.history||[]).length, ttCount };
+  }
+
+  function getDaySchedule(dateStr) {
+    const ov = state.calendarOverrides[dateStr];
+    // 上書きが存在すれば、空（全コマ空き）でもそれを尊重し固定時間割に戻さない
+    if (ov && ov.periods && typeof ov.periods === 'object') return ov.periods;
+    const d = new Date(dateStr + 'T00:00:00');
+    return state.timetable[DAYS[d.getDay()]] || {};
+  }
+
+  function getGradeFromClass(cid) {
+    const m = /^(\d+)年/.exec(cid);
+    return m ? Number(m[1]) : 1;
+  }
+  function getSchoolYears() {
+    const y = Number(state?.settings?.schoolYears);
+    return [3, 6, 9].includes(y) ? y : 3;
+  }
+  function getPeriodList() {
+    const start = Number(state?.settings?.periodStart);
+    const s = [0, 1].includes(start) ? start : 1;
+    const end = Number(state?.settings?.periodEnd);
+    const e = [5, 6, 7, 8].includes(end) ? end : 6;
+    const list = [];
+    for (let p = s; p <= e; p++) list.push(p);
+    return list;
+  }
+  function getActiveDays() {
+    const days = ['月','火','水','木','金'];
+    if (state?.settings?.hasSat !== false) days.push('土');
+    if (state?.settings?.hasSun === true) days.push('日');
+    return days;
+  }
+  function getAllClassIds() {
+    const yrs = getSchoolYears();
+    const list = [];
+    for (let g = 1; g <= yrs; g++) {
+      for (let c = 1; c <= 6; c++) list.push(`${g}年${c}組`);
+    }
+    return list;
+  }
+
+  function getSubjectList() {
+    const set = new Set((Array.isArray(state?.subjects) && state.subjects.length) ? state.subjects : SUBJECT_PRESETS);
+    Object.values(state?.timetable || {}).forEach(dayObj => {
+      Object.values(dayObj || {}).forEach(slot => { if (slot?.subject) set.add(slot.subject); });
+    });
+    return [...set];
+  }
+  function getTimetableSubjectList() {
+    const set = new Set();
+    Object.values(state?.timetable || {}).forEach(dayObj => {
+      Object.values(dayObj || {}).forEach(slot => {
+        const sub = String(slot?.subject || '').trim();
+        if (sub && sub !== 'その他') set.add(sub);
+      });
+    });
+    return [...set];
+  }
+  function formatProgContent(val) {
+    const s = String(val ?? '').trim();
+    if (!s) return '';
+    return /^\d+$/.test(s) ? `p.${s}` : s;
+  }
+
+  const ATTEND_LABELS = { present:'出席', absent:'欠席', late:'遅刻', early:'早退' };
+  const ATTEND_ORDER = ['present','absent','late','early'];
+  function getSessionKey(dateStr, period) {
+    return `${dateStr}|${Number(period) || 1}`;
+  }
+  function getSession(cls, dateStr, period) {
+    return (cls.sessionLogs && cls.sessionLogs[getSessionKey(dateStr, period)]) || null;
+  }
+  function ensureSession(cls, dateStr, period) {
+    if (!cls.sessionLogs || typeof cls.sessionLogs !== 'object') cls.sessionLogs = {};
+    const key = getSessionKey(dateStr, period);
+    if (!cls.sessionLogs[key]) {
+      cls.sessionLogs[key] = { date: dateStr, period: Number(period) || 1, attendance: {}, submissions: {} };
+    }
+    return cls.sessionLogs[key];
+  }
+  function getAttendanceStatus(cls, sid, dateStr=activeSessionDate, period=activeSessionPeriod) {
+    const sess = getSession(cls, dateStr, period);
+    if (sess && sess.attendance && sess.attendance[sid]) return sess.attendance[sid];
+    return 'present';
+  }
+  function getSessionSub(cls, sid, dateStr=activeSessionDate, period=activeSessionPeriod) {
+    const sess = getSession(cls, dateStr, period);
+    if (sess && sess.submissions && sess.submissions[sid]) return sess.submissions[sid];
+    return cls.submissions[sid] || 'none';
+  }
+  // 総合成績側の提出物は「最新コマ」の記録から導出する（過去コマ編集で巻き戻らない）
+  function getLatestSubmission(cls, sid) {
+    const logs = Object.values(cls.sessionLogs || {})
+      .filter(x => x && x.submissions && x.submissions[sid])
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)) || (Number(b.period) - Number(a.period)));
+    return logs.length ? logs[0].submissions[sid] : (cls.submissions[sid] || 'none');
+  }
+  // 進度の最新判定は配列順ではなく日付＋時限の降順
+  function sortProgressDesc(list) {
+    return [...(list || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (Number(b.period) - Number(a.period)));
+  }
+  function csvCell(v) {
+    let t = String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; // CSVインジェクション対策
+    return '"' + t.replace(/"/g, '""') + '"';
+  }
+  function syncClassAbsencesForSession(cls, dateStr=activeSessionDate, period=activeSessionPeriod) {
+    const nextAbs = {};
+    (cls.students || []).forEach(st => {
+      if (getAttendanceStatus(cls, st.id, dateStr, period) === 'absent') nextAbs[st.id] = true;
+    });
+    cls.absences = nextAbs;
+  }
+  function getAttendanceTotals(cls, sid) {
+    const logs = Object.values(cls.sessionLogs || {});
+    let absent = 0, late = 0, early = 0;
+    logs.forEach(s => {
+      const st = s?.attendance?.[sid];
+      if (st === 'absent') absent++;
+      else if (st === 'late') late++;
+      else if (st === 'early') early++;
+    });
+    if (!logs.length && cls.absenceCount?.[sid]) absent = cls.absenceCount[sid];
+    return { absent, late, early };
+  }
+  function getSessionPoints(classId, sid, dateStr, period) {
+    return (state.history || []).filter(h => h.classId === classId && h.studentId === sid && h.date === dateStr && Number(h.period) === Number(period))
+      .reduce((acc, h) => acc + (Number(h.delta) || 0), 0);
+  }
+  function getRecordedSessions(cls, classId) {
+    const map = {};
+    Object.values(cls.sessionLogs || {}).forEach(s => {
+      if (s && s.date) map[getSessionKey(s.date, s.period)] = { date: s.date, period: Number(s.period) || 1 };
+    });
+    (state.history || []).forEach(h => {
+      if (h.classId === classId && h.date) {
+        const p = Number(h.period) || 1;
+        map[getSessionKey(h.date, p)] = { date: h.date, period: p };
+      }
+    });
+    (cls.progress || []).forEach(pr => {
+      if (pr && pr.date) {
+        const p = Number(pr.period) || 1;
+        map[getSessionKey(pr.date, p)] = { date: pr.date, period: p };
+      }
+    });
+    return Object.values(map).sort((a, b) => (b.date.localeCompare(a.date)) || (b.period - a.period));
+  }
+
+  async function sha256Hex(str) {
+    if (crypto && crypto.subtle) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+    }
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ('00000000' + (h >>> 0).toString(16)).slice(-8);
+  }
+  function generateSalt() {
+    const arr = new Uint8Array(12);
+    if (crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+    else for (let i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random()*256);
+    return Array.from(arr).map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+  function generateRecoveryCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const pick = () => {
+      if (crypto && crypto.getRandomValues) {
+        const buf = new Uint8Array(1);
+        let v;
+        do { crypto.getRandomValues(buf); v = buf[0]; } while (v >= 256 - (256 % chars.length));
+        return chars[v % chars.length];
+      }
+      return chars[Math.floor(Math.random() * chars.length)];
+    };
+    const part = () => Array.from({length:4}, pick).join('');
+    return `TD-${part()}-${part()}-${part()}`;
+  }
+  const PBKDF2_ITER = 310000;
+  function hexToBytes(hex) {
+    const m = String(hex || '').match(/.{1,2}/g) || [];
+    return new Uint8Array(m.map(h => parseInt(h, 16) || 0));
+  }
+  // 新方式: PBKDF2-HMAC-SHA256。保存形式は "pbkdf2$反復回数$hex"
+  async function hashSecret(secret, saltHex) {
+    if (crypto && crypto.subtle && crypto.subtle.deriveBits) {
+      try {
+        const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), 'PBKDF2', false, ['deriveBits']);
+        const bits = await crypto.subtle.deriveBits(
+          { name: 'PBKDF2', hash: 'SHA-256', salt: hexToBytes(saltHex), iterations: PBKDF2_ITER }, key, 256);
+        const hex = Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2,'0')).join('');
+        return `pbkdf2$${PBKDF2_ITER}$${hex}`;
+      } catch {}
+    }
+    return sha256Hex(`${saltHex}:${secret}`);
+  }
+  // 旧SHA-256ハッシュでも照合できる（legacyStr は旧方式の入力文字列）
+  async function verifySecret(secret, legacyStr, saltHex, stored) {
+    if (!stored) return false;
+    if (String(stored).startsWith('pbkdf2$')) {
+      const [, iterStr] = String(stored).split('$');
+      if (!(crypto && crypto.subtle && crypto.subtle.deriveBits)) return false;
+      try {
+        const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), 'PBKDF2', false, ['deriveBits']);
+        const bits = await crypto.subtle.deriveBits(
+          { name: 'PBKDF2', hash: 'SHA-256', salt: hexToBytes(saltHex), iterations: Number(iterStr) || PBKDF2_ITER }, key, 256);
+        const hex = Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2,'0')).join('');
+        return `pbkdf2$${iterStr}$${hex}` === stored;
+      } catch { return false; }
+    }
+    return (await sha256Hex(legacyStr)) === stored;
+  }
+
+  function renderLockScreen(mode='password') {
+    const el = document.getElementById('lockScreen');
+    if (!appLocked || isDemo || !state.security.enabled) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+    el.classList.remove('hidden');
+    if (mode === 'recovery') {
+      el.innerHTML = `<div class="lock-card">
+        <div style="font-size:32px;margin-bottom:6px">🛟</div>
+        <h2 style="margin:0 0 6px;font-size:18px">復旧コードで解除</h2>
+        <div style="font-size:12px;opacity:.85">保存しておいた復旧コードを入力してください。データは消去されません。</div>
+        <input id="recInput" type="text" placeholder="TD-XXXX-XXXX-XXXX" autocomplete="off">
+        <button type="button" class="btn btn-accent" style="width:100%" data-action="unlock-recovery">復旧してロック解除</button>
+        <button type="button" class="icon-btn" style="margin-top:12px" data-action="lock-mode-pass">← パスワード入力へ戻る</button>
+      </div>`;
+    } else {
+      el.innerHTML = `<div class="lock-card">
+        <div style="font-size:32px;margin-bottom:6px">🔒</div>
+        <h2 style="margin:0 0 6px;font-size:18px">komalog</h2>
+        <div style="font-size:12px;opacity:.85">パスワードを入力してロックを解除</div>
+        <input id="passInput" type="password" placeholder="パスワード / PIN" autocomplete="off">
+        <button type="button" class="btn btn-accent" style="width:100%" data-action="unlock-pass">ロック解除</button>
+        <button type="button" class="icon-btn" style="margin-top:12px" data-action="lock-mode-rec">パスワードを忘れた場合（復旧コード）</button>
+      </div>`;
+    }
+  }
+
+  function resetIdleTimer() {
+    clearTimeout(lockIdleTimer);
+    if (isDemo || !state.security.enabled || appLocked) return;
+    const min = Number(state.settings.autoLockMin || 0);
+    if (min > 0) lockIdleTimer = setTimeout(() => { appLocked = true; renderLockScreen('password'); }, min * 60 * 1000);
+  }
+
+  function renderClassPicker() {
+    const curCid = getEffectiveClass(activeTab);
+    const yrs = getSchoolYears();
+    const curG = getGradeFromClass(curCid);
+    const curC = Number((curCid.match(/年(\d+)組/))?.[1] || 1);
+    const grades = Array.from({length: yrs}, (_, i) => i + 1);
+    return `<div class="class-picker">
+      <div class="picker-row">${grades.map(g => `<button type="button" class="pick-btn ${curG===g?'active':''}" data-action="pick-grade" data-grade="${g}">${g}年生</button>`).join('')}</div>
+      <div class="picker-row cols6">${[1,2,3,4,5,6].map(c => `<button type="button" class="pick-btn ${curC===c?'active':''}" data-action="pick-class" data-class="${curG}年${c}組">${c}組</button>`).join('')}</div>
+    </div>`;
+  }
+
+  function getBackupAlertHTML() {
+    const last = state.lastBackupAt ? new Date(state.lastBackupAt) : null;
+    const diffDays = last ? Math.floor((Date.now() - last.getTime()) / 86400000) : null;
+    if (diffDays === null || diffDays >= 14) {
+      const msg = diffDays === null ? 'まだJSONバックアップが未保存です。' : `前回のバックアップから ${diffDays}日 経過しています。`;
+      return `<div class="alert-banner warn"><span>⚠️ ${msg}</span><button type="button" class="btn btn-sm btn-accent" data-action="export-json">今すぐ保存</button></div>`;
+    }
+    return '';
+  }
+
+  function renderClassMemoCard() {
+    const cls = getActiveClass();
+    const memos = [...(cls.memos || [])].sort((a,b) => (b.pinned?1:0)-(a.pinned?1:0));
+    return `<div class="card">
+      <div class="card-title"><span>📌 クラスメモ（${esc(state.selectedClass)}）</span><button type="button" class="btn btn-sm btn-primary" data-action="open-memo-modal">＋ 追加</button></div>
+      ${memos.length ? memos.map(m => `<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)">
+        <div style="flex:1;line-height:1.45">${m.pinned?'<span class="badge badge-accent">固定</span> ':''}${esc(m.text)}<div class="muted">${esc(m.createdAt||'')}</div></div>
+        <div class="btn-row"><button type="button" class="btn btn-sm" data-action="pin-memo" data-id="${m.id}">${m.pinned?'解除':'📌'}</button><button type="button" class="btn btn-sm" data-action="del-memo" data-id="${m.id}">削除</button></div>
+      </div>`).join('') : '<div class="muted">メモはまだありません。</div>'}
+    </div>`;
+  }
+
+  function renderHome() {
+    const nowStr = toDateStr(today);
+    const dow = DAYS[today.getDay()];
+    const sched = getDaySchedule(nowStr);
+    const periods = Object.keys(sched).map(Number).sort((a,b)=>a-b);
+    const sampleBanner = state.isSampleData && !state.sampleBannerDismissed ? `
+      <div class="alert-banner info">
+        <div><strong>🧪 チュートリアル用サンプル表示中</strong><br><span class="muted">一通り試したら、名簿・座席・記録を一括でゼロにできます。</span></div>
+        <button type="button" class="btn btn-sm btn-danger" data-action="open-sample-reset">サンプルデータを全消去</button>
+      </div>` : '';
+    const installBanner = renderInstallBanner();
+    return `${installBanner}${sampleBanner}${getBackupAlertHTML()}
+      <div class="card">
+        <div class="card-title"><span>📅 本日の授業（${today.getMonth()+1}/${today.getDate()} ${dow}）</span><span class="badge">${esc(state.selectedClass)}</span></div>
+        ${periods.length ? periods.map(p => {
+          const item = sched[p];
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)">
+            <div><strong>${p}限</strong>　${esc(item.classId)}　<span class="badge">${esc(item.subject||'')}</span></div>
+            <div class="btn-row"><button type="button" class="btn btn-sm btn-primary" data-action="jump-class-tab" data-class="${esc(item.classId)}" data-tab="seat" data-period="${p}">座席</button><button type="button" class="btn btn-sm" data-action="jump-class-tab" data-class="${esc(item.classId)}" data-tab="progress" data-period="${p}">進度</button></div>
+          </div>`;
+        }).join('') : '<div class="muted">本日の授業予定はありません。「予定」から登録できます。</div>'}
+      </div>
+      ${renderClassPicker()}${renderClassMemoCard()}`;
+  }
+
+  function renderProgressItem(p) {
+    const cText = formatProgContent(p.page);
+    return `<div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:8px">
+      <div style="flex:1;min-width:0"><strong>${esc(p.date)} ${p.period}限</strong> <span class="badge">${esc(p.subject||'未指定')}</span> ${cText ? `<strong>${esc(cText)}</strong>` : '<span class="muted">（内容未記入）</span>'}<br>
+      ${p.note ? `<span>${esc(p.note)}</span>` : ''}${p.story ? `<div class="muted" style="margin-top:2px">記録･所見: ${esc(p.story)}</div>` : ''}</div>
+      <button type="button" class="btn btn-sm" data-action="del-progress" data-id="${p.id}">削除</button>
+    </div>`;
+  }
+
+  function renderProgress() {
+    const curCid = getEffectiveClass('progress');
+    const cls = getActiveClass('progress');
+    const g = getGradeFromClass(curCid);
+    const syncOn = state?.settings?.syncProgressSeat !== false;
+    const defDate = syncOn ? activeSessionDate : toDateStr(today);
+    const defPeriod = syncOn ? activeSessionPeriod : 1;
+    const ttSubjects = getTimetableSubjectList();
+    const subjectOptions = [...ttSubjects, 'その他'];
+    const curSub = (selectedProgressSubject && subjectOptions.includes(selectedProgressSubject))
+      ? selectedProgressSubject
+      : (() => { const lp = sortProgressDesc(cls.progress)[0]; return (lp?.subject && ttSubjects.includes(lp.subject)) ? lp.subject : subjectOptions[0]; })();
+    selectedProgressSubject = curSub;
+    const isOtherSub = curSub === 'その他';
+
+    const filteredProg = sortProgressDesc(isOtherSub
+      ? cls.progress.filter(p => !ttSubjects.includes(String(p.subject || '').trim()))
+      : cls.progress.filter(p => (p.subject || '') === curSub));
+    const latest = filteredProg[0];
+    const recent3 = filteredProg.slice(0, 3);
+    const olderSub = filteredProg.slice(3);
+
+    const gradeAvgs = [];
+    if (!isOtherSub) {
+      for (let c = 1; c <= 6; c++) {
+        const pList = (state.classes[`${g}年${c}組`]?.progress || []).filter(p => (p.subject || '') === curSub && /^\d+$/.test(String(p.page||'').trim()));
+        if (pList.length) gradeAvgs.push(Number(sortProgressDesc(pList)[0].page));
+      }
+    }
+    const avgPage = gradeAvgs.length ? gradeAvgs.reduce((a,b)=>a+b,0) / gradeAvgs.length : 0;
+    let paceBadge = '<span class="badge">記録なし</span>';
+    if (latest && /^\d+$/.test(String(latest.page||'').trim()) && avgPage > 0) {
+      const diff = Number(latest.page) - avgPage;
+      if (diff <= -4) paceBadge = '<span class="badge badge-danger">遅れ注意</span>';
+      else if (diff >= 4) paceBadge = '<span class="badge badge-ok">進み</span>';
+      else paceBadge = '<span class="badge badge-warn">標準</span>';
+    } else if (latest) {
+      paceBadge = '<span class="badge">記録あり</span>';
+    }
+
+    const allRecent = sortProgressDesc(cls.progress).slice(0, 30);
+
+    return `${renderClassPicker()}
+      <div class="card">
+        <div class="card-title"><span>📖 進度記録（${esc(curCid)}）</span><div class="btn-row" style="gap:4px">${syncOn?'<span class="badge badge-ok">🔗 座席連動</span>':'<span class="badge">連動オフ</span>'}${paceBadge}</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="field"><label>日付</label><input id="pgDate" class="input pg-date-inp" type="date" value="${defDate}"></div>
+          <div class="field"><label>時限</label><input id="pgPeriod" class="input pg-period-inp" type="number" min="0" max="8" value="${defPeriod}"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:8px">
+          <div class="field"><label>科目（週時間割＋その他）</label><select id="pgSubject" class="select pg-subject-sel">${subjectOptions.map(s=>`<option value="${esc(s)}" ${s===curSub?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+          <div class="field"><label>内容（任意）</label><input id="pgPage" class="input" type="text" placeholder="例: p.114 / プリント①"></div>
+        </div>
+        ${isOtherSub ? `<div class="field"><label>科目名を入力（その他）</label><input id="pgSubjectCustom" class="input pg-subject-custom" type="text" value="${esc(customProgressSubject)}" placeholder="例: 総合的な探究の時間 / 特別授業"></div>` : ''}
+        <div class="field"><label>単元・補足メモ（任意）</label><input id="pgNote" class="input" placeholder="例: 世界恐慌の背景"></div>
+        <div class="field"><label>授業内の記録･所見（任意）</label><textarea id="pgStory" class="textarea" style="min-height:60px" placeholder="例: 班発表が活発。〇〇さんの考察が鋭い。"></textarea></div>
+        <button type="button" class="btn btn-primary" style="width:100%" data-action="add-progress">記録を保存</button>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>${esc(curSub)} の履歴（最新順）</span><span class="muted">${avgPage ? `学年平均: p.${avgPage.toFixed(1)}` : `${filteredProg.length}件`}</span></div>
+        ${recent3.length ? recent3.map(renderProgressItem).join('') : `<div class="muted">${esc(curSub)} の記録はまだありません。</div>`}
+        ${olderSub.length ? `<details style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-weight:700;padding:4px 0">▸ 3コマ以上前の履歴を表示（${olderSub.length}件）</summary><div style="margin-top:4px">${olderSub.map(renderProgressItem).join('')}</div></details>` : ''}
+      </div>
+      <div class="card">
+        <details>
+          <summary class="card-title" style="margin:0;cursor:pointer"><span>📚 このクラスの全科目・直近履歴</span><span class="badge">${cls.progress.length}件</span></summary>
+          <div style="margin-top:8px">${allRecent.length ? allRecent.map(renderProgressItem).join('') : '<div class="muted">まだ記録がありません。</div>'}</div>
+        </details>
+      </div>${renderClassMemoCard()}`;
+  }
+
+  function renderSeat() {
+    const cls = getActiveClass();
+    const isFit = state.settings.seatViewMode === 'fit';
+    const latest = sortProgressDesc(cls.progress)[0];
+    const latestContent = latest ? formatProgContent(latest.page) : '';
+    const progLine = latest ? `前回(${latest.date.slice(5)})：${latestContent ? latestContent + ' ' : ''}${latest.note || ''}${latest.story ? ` ／ 記録･所見：${latest.story}` : ''}` : '前回の記録はまだありません';
+    if (!cls.students.length) {
+      return `${renderClassPicker()}<div class="card" style="text-align:center;padding:24px 14px">
+        <div style="font-size:30px;margin-bottom:6px">🪑</div>
+        <div style="font-weight:800;margin-bottom:4px">${esc(getEffectiveClass('seat'))} の名簿が登録されていません</div>
+        <div class="muted" style="margin-bottom:12px">設定の「座席・名簿」から一括貼り付けできます。</div>
+        <button type="button" class="btn btn-primary" data-action="open-settings-panel" data-panel="roster">座席・名簿を開く</button>
+      </div>`;
+    }
+    const unseated = cls.students.filter(s => !cls.seats.includes(s.id));
+    let groupBar = '';
+    if (seatMode === 'group') {
+      const counts = {};
+      cls.students.forEach(s => { if (!cls.absences[s.id] && cls.groups[s.id]) counts[cls.groups[s.id]] = (counts[cls.groups[s.id]]||0)+1; });
+      groupBar = `<div class="card" style="padding:8px">
+        <div class="btn-row" style="margin-bottom:6px">
+          <button type="button" class="btn btn-sm btn-primary" data-action="auto-group" data-size="4">隣近所4人自動</button>
+          <button type="button" class="btn btn-sm btn-primary" data-action="auto-group" data-size="6">隣近所6人自動</button>
+          <button type="button" class="btn btn-sm" data-action="clear-groups">班解除</button>
+        </div>
+        <div class="btn-row" style="margin-bottom:6px">
+          ${CUD_GROUPS.map(g => `<button type="button" class="group-chip ${activeGroupNum===g.num?'active':''}" style="background:${g.color}" data-action="pick-group" data-group="${g.num}">${g.sym}${g.num}班(${counts[g.num]||0})</button>`).join('')}
+        </div>
+        ${!isFit ? `<div class="btn-row"><button type="button" class="btn btn-sm" data-action="scroll-seat" data-pos="0">◀ 左列</button><button type="button" class="btn btn-sm" data-action="scroll-seat" data-pos="mid">中央</button><button type="button" class="btn btn-sm" data-action="scroll-seat" data-pos="end">右列 ▶</button></div>` : ''}
+      </div>`;
+    }
+    let assignBar = '';
+    if (seatMode === 'assign') {
+      assignBar = `<div class="card" style="padding:8px">
+        <div class="muted" style="margin-bottom:6px">未配置の名簿から生徒を選び、空席をタップして連続配置できます（残り ${unseated.length}名）</div>
+        <div class="btn-row">${unseated.map(s => `<button type="button" class="btn btn-sm ${assigningStudentId===s.id?'btn-accent':''}" data-action="pick-assign-student" data-id="${s.id}">${s.number}.${esc(s.name)}</button>`).join('') || '<span class="badge badge-ok">全員配置済み</span>'}</div>
+      </div>`;
+    }
+    const gridHtml = [];
+    for (let i = 0; i < cls.rows * cls.cols; i++) {
+      const sid = cls.seats[i];
+      const st = sid ? cls.students.find(s => s.id === sid) : null;
+      if (!st) { gridHtml.push(`<div class="seat-cell empty" data-action="tap-empty-seat" data-idx="${i}">${seatMode==='assign'&&assigningStudentId?'ここに配置':'空席'}</div>`); continue; }
+      const att = getAttendanceStatus(cls, sid, activeSessionDate, activeSessionPeriod);
+      const isAbs = att === 'absent';
+      const gObj = CUD_GROUPS.find(x => x.num === cls.groups[sid]);
+      const sub = getSessionSub(cls, sid, activeSessionDate, activeSessionPeriod);
+      const subCls = seatMode === 'submit' ? (sub==='done'?'sub-done':sub==='late'?'sub-late':'sub-missing') : '';
+      const borderStyle = (seatMode !== 'submit' && gObj && !isAbs) ? `style="border-color:${gObj.color}"` : '';
+      const attBtnTxt = att === 'absent' ? '欠席' : att === 'late' ? '遅刻' : att === 'early' ? '早退' : '出席';
+      const attBadge = (att === 'late' || att === 'early') ? `<span class="badge badge-warn">${attBtnTxt}</span>` : '';
+      gridHtml.push(`<div class="seat-cell ${isAbs?'absent':''} ${subCls}" ${borderStyle} data-action="tap-seat" data-idx="${i}" data-id="${st.id}">
+        <div class="seat-top"><span>${st.number}${gObj&&!isAbs?` <b style="color:${gObj.color}">${gObj.sym}${gObj.num}</b>`:''}</span>${!isFit ? `<button type="button" class="seat-abs-btn" data-action="toggle-absent" data-id="${st.id}">${attBtnTxt}</button>` : ''}</div>
+        <div class="seat-name">${esc(isFit ? st.name.split(/\s+/)[0] : st.name)}</div>
+        <div class="seat-badges"><span class="badge ${st.points>0?'badge-ok':st.points<0?'badge-danger':''}">${st.points>0?'+':''}${st.points}</span>${attBadge}${seatMode==='submit'?`<span class="badge ${sub==='done'?'badge-ok':sub==='late'?'badge-warn':'badge-danger'}">${sub==='done'?'済':sub==='late'?'遅':'未'}</span>`:''}</div>
+      </div>`);
+    }
+    return `${renderClassPicker()}<div class="last-prog-strip">${state?.settings?.syncProgressSeat!==false?'🔗 ':''}${esc(getEffectiveClass('seat'))} ／ ${esc(progLine)}</div>
+      <div class="card" style="padding:8px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm ${seatMode==='normal'?'btn-primary':''}" data-action="seat-mode" data-mode="normal">評価</button>
+            <button type="button" class="btn btn-sm ${seatMode==='group'?'btn-primary':''}" data-action="seat-mode" data-mode="group">🎨 班編成</button>
+            <button type="button" class="btn btn-sm ${seatMode==='submit'?'btn-primary':''}" data-action="seat-mode" data-mode="submit">📋 提出物</button>
+            ${unseated.length?`<button type="button" class="btn btn-sm ${seatMode==='assign'?'btn-accent':''}" data-action="seat-mode" data-mode="assign">配置(${unseated.length})</button>`:''}
+          </div>
+          <div class="seg" style="width:132px"><button type="button" class="${!isFit?'active':''}" data-action="seat-view" data-view="zoom">拡大</button><button type="button" class="${isFit?'active':''}" data-action="seat-view" data-view="fit">1画面</button></div>
+        </div>
+        <div class="btn-row" style="justify-content:space-between;margin-top:4px">
+          <div class="btn-row" style="gap:4px">
+            <input type="date" class="input session-date-inp" style="width:auto;min-height:32px;padding:3px 6px;font-size:12px" value="${activeSessionDate}">
+            <select class="select session-period-sel" style="width:68px;min-height:32px;padding:3px 6px;font-size:12px">${getPeriodList().map(p=>`<option value="${p}" ${Number(activeSessionPeriod)===p?'selected':''}>${p}限</option>`).join('')}</select>
+          </div>
+          <div class="btn-row"><button type="button" class="btn btn-sm" data-action="all-present">✓ 全員出席</button>${undoStack.length?`<button type="button" class="btn btn-sm" data-action="undo-eval">↩ 戻す</button>`:''}</div>
+        </div>
+      </div>${groupBar}${assignBar}
+      <div class="seat-scroll" id="seatScrollWrap"><div class="seat-grid ${isFit?'compact-fit':''}" style="grid-template-columns:repeat(${cls.cols}, 1fr)">${gridHtml.join('')}</div></div>`;
+  }
+
+  function renderRecordSessionView() {
+    const curCid = getEffectiveClass('record');
+    const cls = getActiveClass('record');
+    const pastSessions = getRecordedSessions(cls, curCid);
+    const curKey = getSessionKey(activeSessionDate, activeSessionPeriod);
+    const isFit = state.settings.seatViewMode === 'fit';
+
+    const switcher = `<div class="seg" style="margin-bottom:10px">
+      <button type="button" class="${recordViewMode==='main'?'active':''}" data-action="rec-view-mode" data-mode="main">📊 通常の記録表</button>
+      <button type="button" class="${recordViewMode==='sessionSeat'?'active':''}" data-action="rec-view-mode" data-mode="sessionSeat">🪑 コマ別・進度＆座席</button>
+    </div>`;
+
+    const pickerCard = `<div class="card" style="padding:10px;margin-bottom:10px">
+      <div class="btn-row" style="justify-content:space-between;margin-bottom:6px">
+        <div class="btn-row" style="gap:4px">
+          <input type="date" class="input session-date-inp" style="width:auto;min-height:34px;padding:4px 8px;font-size:12.5px" value="${activeSessionDate}">
+          <select class="select session-period-sel" style="width:74px;min-height:34px;padding:4px 6px;font-size:12.5px">${getPeriodList().map(p=>`<option value="${p}" ${Number(activeSessionPeriod)===p?'selected':''}>${p}限</option>`).join('')}</select>
+        </div>
+        <div class="btn-row" style="gap:4px">
+          <button type="button" class="btn btn-sm" data-action="set-session-today">今日</button>
+          <div class="seg" style="width:110px"><button type="button" class="${!isFit?'active':''}" data-action="seat-view" data-view="zoom">拡大</button><button type="button" class="${isFit?'active':''}" data-action="seat-view" data-view="fit">1画面</button></div>
+        </div>
+      </div>
+      ${pastSessions.length ? `<div class="muted" style="margin-bottom:4px">記録済みのコマ（日付・限をタップして切替）：</div><div class="btn-row" style="gap:4px">${pastSessions.slice(0, 16).map(s => `<button type="button" class="btn btn-sm ${getSessionKey(s.date, s.period)===curKey?'btn-primary':''}" data-action="pick-session" data-date="${s.date}" data-period="${s.period}">${s.date.slice(5)} ${s.period}限</button>`).join('')}</div>` : '<div class="muted">このクラスの記録済みコマはまだありません。</div>'}
+    </div>`;
+
+    const sessProgs = (cls.progress || []).filter(p => p.date === activeSessionDate && Number(p.period) === Number(activeSessionPeriod));
+    const progCard = `<div class="card" style="border-left:4px solid var(--accent)">
+      <div class="card-title">
+        <span>📖 進度の記録（${activeSessionDate.slice(5)} ${Number(activeSessionPeriod)}限）</span>
+        <button type="button" class="btn btn-sm" data-action="jump-class-tab" data-class="${esc(curCid)}" data-tab="progress" data-period="${Number(activeSessionPeriod)}">進度を記入</button>
+      </div>
+      ${sessProgs.length ? sessProgs.map(p => `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px">
+        <div><span class="badge">${esc(p.subject||'未指定')}</span> ${formatProgContent(p.page)?`<strong>${esc(formatProgContent(p.page))}</strong>`:'<span class="muted">（内容未記入）</span>'}</div>
+        ${p.note?`<div style="margin-top:3px">${esc(p.note)}</div>`:''}
+        ${p.story?`<div class="muted" style="margin-top:2px">記録･所見: ${esc(p.story)}</div>`:''}
+      </div>`).join('') : '<div class="muted">このコマの進度記録はまだありません。</div>'}
+    </div>`;
+
+    let cntAbs = 0, cntLate = 0, cntEarly = 0, cntDone = 0, cntNone = 0;
+    const sessHistAll = (state.history || []).filter(h => h.classId === curCid && h.date === activeSessionDate && Number(h.period) === Number(activeSessionPeriod));
+    (cls.students || []).forEach(st => {
+      const att = getAttendanceStatus(cls, st.id, activeSessionDate, activeSessionPeriod);
+      if (att === 'absent') cntAbs++;
+      else if (att === 'late') cntLate++;
+      else if (att === 'early') cntEarly++;
+      const sub = getSessionSub(cls, st.id, activeSessionDate, activeSessionPeriod);
+      if (sub === 'done') cntDone++;
+      else if (sub === 'none') cntNone++;
+    });
+
+    const summaryBar = `<div class="card" style="padding:8px">
+      <div class="card-title" style="margin-bottom:6px"><span>🪑 座席表での記録（${activeSessionDate.slice(5)} ${Number(activeSessionPeriod)}限）</span><span class="badge">${esc(curCid)}</span></div>
+      <div class="btn-row" style="gap:5px;font-size:12px">
+        <span class="badge badge-danger">欠席 ${cntAbs}</span>
+        <span class="badge badge-warn">遅刻 ${cntLate}</span>
+        <span class="badge badge-warn">早退 ${cntEarly}</span>
+        <span class="badge badge-ok">提出済 ${cntDone}</span>
+        <span class="badge">未提出 ${cntNone}</span>
+        <span class="badge badge-accent">評価 ${sessHistAll.length}件</span>
+      </div>
+    </div>`;
+
+    if (!cls.students.length) {
+      return `${switcher}${renderClassPicker()}${pickerCard}${progCard}<div class="card muted" style="text-align:center;padding:18px">名簿が登録されていません。</div>`;
+    }
+
+    const gridHtml = [];
+    for (let i = 0; i < cls.rows * cls.cols; i++) {
+      const sid = cls.seats[i];
+      const st = sid ? cls.students.find(s => s.id === sid) : null;
+      if (!st) {
+        gridHtml.push(`<div class="seat-cell empty">空席</div>`);
+        continue;
+      }
+      const att = getAttendanceStatus(cls, sid, activeSessionDate, activeSessionPeriod);
+      const isAbs = att === 'absent';
+      const sub = getSessionSub(cls, sid, activeSessionDate, activeSessionPeriod);
+      const sPt = getSessionPoints(curCid, sid, activeSessionDate, activeSessionPeriod);
+      const sEvs = sessHistAll.filter(h => h.studentId === sid);
+      const evIcons = sEvs.slice(0, 3).map(h => h.icon).join('');
+      const attBadge = att === 'absent' ? '<span class="badge badge-danger">欠</span>'
+        : att === 'late' ? '<span class="badge badge-warn">遅</span>'
+        : att === 'early' ? '<span class="badge badge-warn">早</span>'
+        : '';
+      const subBadge = `<span class="badge ${sub==='done'?'badge-ok':sub==='late'?'badge-warn':'badge-danger'}">${sub==='done'?'済':sub==='late'?'遅提':'未'}</span>`;
+      const borderColor = att === 'absent' ? '#dc2626' : (att === 'late' || att === 'early') ? '#d97706' : sPt > 0 ? '#16a34a' : sPt < 0 ? '#dc2626' : 'var(--border)';
+      gridHtml.push(`<div class="seat-cell ${isAbs?'absent':''}" style="border-color:${borderColor}" data-action="open-student-modal" data-id="${st.id}">
+        <div class="seat-top"><span>${st.number}</span>${attBadge}</div>
+        <div class="seat-name">${esc(isFit ? st.name.split(/\s+/)[0] : st.name)}</div>
+        <div class="seat-badges"><span class="badge ${sPt>0?'badge-ok':sPt<0?'badge-danger':''}">${sPt>0?'+':''}${sPt}</span>${evIcons?`<span>${esc(evIcons)}</span>`:''}${!isFit?subBadge:''}</div>
+      </div>`);
+    }
+
+    return `${switcher}${renderClassPicker()}${pickerCard}${progCard}${summaryBar}
+      <div class="seat-scroll"><div class="seat-grid ${isFit?'compact-fit':''}" style="grid-template-columns:repeat(${cls.cols}, 1fr)">${gridHtml.join('')}</div></div>
+      <div class="muted" style="margin-top:6px">※各生徒をタップすると、平常点・メモを確認／追加できます。下部の「記録表」を再タップすると通常画面に切り替わります。</div>`;
+  }
+
+  function renderRecord() {
+    if (recordViewMode === 'sessionSeat') return renderRecordSessionView();
+    const cls = getActiveClass();
+    const g = getGradeFromClass(state.selectedClass);
+    const activeEvs = state.evalButtons.filter(b => b.active);
+    let body = '';
+    if (recordSubTab === 'list') {
+      const rows = [...cls.students].sort((a,b)=>a.number-b.number);
+      const modeSwitch = `<div class="seg" style="margin-bottom:8px">
+        <button type="button" class="${recordListMode==='summary'?'active':''}" data-action="rec-list-mode" data-mode="summary">📊 総合成績（累計）</button>
+        <button type="button" class="${recordListMode==='session'?'active':''}" data-action="rec-list-mode" data-mode="session">🗓 コマ別記録（過去・当日）</button>
+      </div>`;
+      const obsList = sortProgressDesc((cls.progress || []).filter(p => (p.story || '').trim() || (p.note || '').trim()));
+      const obsCard = `<div class="card" style="margin-top:10px"><details><summary class="card-title" style="margin:0;cursor:pointer"><span>📝 授業内の記録･所見（${esc(state.selectedClass)}）</span><span class="badge">${obsList.length}件</span></summary><div style="margin-top:8px">${obsList.length ? obsList.slice(0, 20).map(p => `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:12.5px"><strong>${esc(p.date)} ${p.period}限</strong> <span class="badge">${esc(p.subject||'')}</span> ${formatProgContent(p.page)?`<strong>${esc(formatProgContent(p.page))}</strong>`:''}${p.note?`<div>${esc(p.note)}</div>`:''}${p.story?`<div class="muted" style="margin-top:2px">所見: ${esc(p.story)}</div>`:''}</div>`).join('') : '<div class="muted">記録･所見はまだありません。</div>'}</div></details></div>`;
+      if (recordListMode === 'summary') {
+        body = `${modeSwitch}<div class="card table-wrap" style="padding:8px">${rows.length ? `<table class="rec-table"><thead><tr><th class="sticky-col">番号・氏名</th><th>平常点計</th><th>欠席計</th><th>遅刻</th><th>早退</th><th>提出物</th><th>評価回数</th></tr></thead><tbody>
+          ${rows.map(st => {
+            const tot = getAttendanceTotals(cls, st.id);
+            const sub = getLatestSubmission(cls, st.id);
+            const evalCnt = (state.history || []).filter(h => h.classId === state.selectedClass && h.studentId === st.id).length;
+            return `<tr><td class="sticky-col"><button type="button" class="btn btn-sm" style="border:none;background:transparent;padding:2px;font-weight:800" data-action="open-student-modal" data-id="${st.id}">${st.number}. ${esc(st.name)}</button></td>
+              <td><strong>${st.points>0?'+':''}${st.points}</strong></td>
+              <td>${tot.absent}</td>
+              <td>${tot.late}</td>
+              <td>${tot.early}</td>
+              <td><span class="badge ${sub==='done'?'badge-ok':sub==='late'?'badge-warn':'badge-danger'}">${sub==='done'?'済':sub==='late'?'遅':'未'}</span></td>
+              <td>${evalCnt}回</td></tr>`;
+          }).join('')}</tbody></table>` : '<div class="muted" style="padding:12px">名簿がありません。</div>'}</div>${obsCard}`;
+      } else {
+        const pastSessions = getRecordedSessions(cls, state.selectedClass);
+        const curKey = getSessionKey(activeSessionDate, activeSessionPeriod);
+        const pickerCard = `<div class="card" style="padding:8px;margin-bottom:8px">
+          <div class="btn-row" style="justify-content:space-between;margin-bottom:6px">
+            <div class="btn-row" style="gap:4px">
+              <input type="date" class="input session-date-inp" style="width:auto;min-height:34px;padding:4px 8px;font-size:12.5px" value="${activeSessionDate}">
+              <select class="select session-period-sel" style="width:74px;min-height:34px;padding:4px 6px;font-size:12.5px">${getPeriodList().map(p=>`<option value="${p}" ${Number(activeSessionPeriod)===p?'selected':''}>${p}限</option>`).join('')}</select>
+            </div>
+            <button type="button" class="btn btn-sm" data-action="set-session-today">今日</button>
+          </div>
+          ${pastSessions.length ? `<div class="muted" style="margin-bottom:4px">記録済みのコマ（タップで切替）：</div><div class="btn-row" style="gap:4px">${pastSessions.slice(0, 12).map(s => `<button type="button" class="btn btn-sm ${getSessionKey(s.date, s.period)===curKey?'btn-primary':''}" data-action="pick-session" data-date="${s.date}" data-period="${s.period}">${s.date.slice(5)} ${s.period}限</button>`).join('')}</div>` : '<div class="muted">このクラスの過去コマ記録はまだありません。</div>'}
+        </div>`;
+        const sessProgs = (cls.progress || []).filter(p => p.date === activeSessionDate && Number(p.period) === Number(activeSessionPeriod));
+        const sessObsCard = sessProgs.length ? `<div class="card" style="padding:8px;margin-bottom:8px;border-left:4px solid var(--accent)"><div style="font-size:12px;font-weight:800;margin-bottom:4px">📝 このコマの授業記録･所見</div>${sessProgs.map(p => `<div style="font-size:12.5px;padding:3px 0"><span class="badge">${esc(p.subject||'')}</span> ${formatProgContent(p.page)?`<strong>${esc(formatProgContent(p.page))}</strong> `:''}${esc(p.note||'')}${p.story?`<div class="muted" style="margin-top:2px">所見: ${esc(p.story)}</div>`:''}</div>`).join('')}</div>` : '';
+        body = `${modeSwitch}${pickerCard}${sessObsCard}<div class="card table-wrap" style="padding:8px">${rows.length ? `<table class="rec-table"><thead><tr><th class="sticky-col">番号・氏名</th><th>出欠</th><th>提出物</th><th>このコマ点</th><th>クイック記録</th></tr></thead><tbody>
+          ${rows.map(st => {
+            const att = getAttendanceStatus(cls, st.id, activeSessionDate, activeSessionPeriod);
+            const sub = getSessionSub(cls, st.id, activeSessionDate, activeSessionPeriod);
+            const sPt = getSessionPoints(state.selectedClass, st.id, activeSessionDate, activeSessionPeriod);
+            const attCls = att==='absent'?'btn-danger':(att==='late'||att==='early')?'btn-accent':'';
+            return `<tr><td class="sticky-col"><button type="button" class="btn btn-sm" style="border:none;background:transparent;padding:2px;font-weight:800" data-action="open-student-modal" data-id="${st.id}">${st.number}. ${esc(st.name)}</button></td>
+              <td><button type="button" class="btn btn-sm ${attCls}" data-action="toggle-absent" data-id="${st.id}">${ATTEND_LABELS[att]}</button></td>
+              <td><button type="button" class="btn btn-sm" data-action="cycle-sub" data-id="${st.id}">${sub==='done'?'済':sub==='late'?'遅':'未'}</button></td>
+              <td><strong>${sPt>0?'+':''}${sPt}</strong></td>
+              <td><div class="btn-row" style="justify-content:center;flex-wrap:nowrap">${activeEvs.slice(0,4).map(ev => `<button type="button" class="btn btn-sm" data-action="apply-eval" data-sid="${st.id}" data-bid="${ev.id}">${ev.icon}${ev.delta>0?'+':''}${ev.delta}</button>`).join('')}</div></td></tr>`;
+          }).join('')}</tbody></table>` : '<div class="muted" style="padding:12px">名簿がありません。</div>'}</div>`;
+      }
+    } else if (recordSubTab === 'tests') {
+      const gTests = state.tests.filter(t => t.grade === g);
+      if (!activeTestId || !gTests.some(t => t.id === activeTestId)) activeTestId = gTests[0]?.id || null;
+      const curTest = gTests.find(t => t.id === activeTestId);
+      const tScores = curTest ? (state.scores[curTest.id] || {}) : {};
+      const valid = cls.students.map(s => tScores[s.id]).filter(r => r && !r.absent && r.score !== null && r.score !== '');
+      const avg = valid.length ? (valid.reduce((a,b)=>a+Number(b.score),0) / valid.length).toFixed(1) : '-';
+      body = `<div class="card"><div class="btn-row" style="margin-bottom:8px">${gTests.map(t => `<button type="button" class="btn btn-sm ${curTest?.id===t.id?'btn-primary':''}" data-action="pick-test" data-id="${t.id}">${esc(t.name)}</button>`).join('')}<button type="button" class="btn btn-sm btn-accent" data-action="open-add-test">＋ テスト追加</button></div>
+        ${curTest ? `<div class="btn-row" style="justify-content:space-between"><span>クラス平均: <strong>${avg}</strong> / ${curTest.maxScore}点（受験 ${valid.length}名）</span><button type="button" class="btn btn-sm" data-action="del-test" data-id="${curTest.id}">テスト削除</button></div>` : '<div class="muted">この学年のテストがありません。</div>'}</div>
+        ${curTest && cls.students.length ? `<div class="card table-wrap" style="padding:8px"><table class="rec-table" style="min-width:340px"><thead><tr><th class="sticky-col">番号・氏名</th><th>得点</th><th>欠試</th></tr></thead><tbody>
+        ${cls.students.map(st => { const r = tScores[st.id] || { score:'', absent:false }; return `<tr><td class="sticky-col">${st.number}. ${esc(st.name)}</td><td><input class="input score-inp" style="width:82px;text-align:center;min-height:32px" type="number" inputmode="numeric" min="0" max="${curTest.maxScore}" data-test="${curTest.id}" data-sid="${st.id}" value="${r.absent?'':(r.score??'')}" ${r.absent?'disabled':''}></td><td><button type="button" class="btn btn-sm ${r.absent?'btn-danger':''}" data-action="toggle-test-abs" data-test="${curTest.id}" data-sid="${st.id}">${r.absent?'欠試':'受験'}</button></td></tr>`; }).join('')}</tbody></table></div>` : ''}`;
+    } else if (recordSubTab === 'history') {
+      const list = state.history.filter(h => h.classId === state.selectedClass);
+      body = `<div class="card"><div class="card-title"><span>評価ログ履歴（${esc(state.selectedClass)}）</span><span class="muted">${list.length}件</span></div>
+        ${list.length ? list.map(h => `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)"><div><strong>${esc(h.studentName)}</strong> ${esc(h.icon)} ${esc(h.label)} <span class="badge ${h.delta>0?'badge-ok':'badge-danger'}">${h.delta>0?'+':''}${h.delta}</span><div class="muted">${h.date?`${esc(h.date)} ${Number(h.period)||1}限 `:''}${esc(h.ts)}</div></div><button type="button" class="btn btn-sm" data-action="undo-history-item" data-id="${h.id}">取消</button></div>`).join('') : '<div class="muted">評価履歴はまだありません。</div>'}</div>`;
+    } else {
+      const rows = [1,2,3,4,5,6].map(c => {
+        const cid = `${g}年${c}組`; const cl = state.classes[cid];
+        const avgPt = cl?.students?.length ? (cl.students.reduce((a,s)=>a+s.points,0)/cl.students.length) : null;
+        return { cid, avgPt, pg: sortProgressDesc(cl?.progress || [])[0]?.page ?? '-' };
+      });
+      body = `<div class="card"><div class="card-title"><span>${g}年 クラス比較</span></div>${rows.map(r => `<div style="padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px"><strong style="width:62px">${r.cid}</strong><div style="flex:1;height:10px;background:var(--surface-sub);border-radius:99px;overflow:hidden"><div style="width:${r.avgPt===null?0:Math.max(5,Math.min(100,(r.avgPt+3)*15))}%;height:100%;background:var(--accent)"></div></div><span class="muted" style="min-width:110px;text-align:right">点:${r.avgPt===null?'-':r.avgPt.toFixed(1)} / p.${r.pg}</span></div>`).join('')}</div>`;
+    }
+    return `<div class="seg" style="margin-bottom:10px">
+      <button type="button" class="${recordViewMode==='main'?'active':''}" data-action="rec-view-mode" data-mode="main">📊 通常の記録表</button>
+      <button type="button" class="${recordViewMode==='sessionSeat'?'active':''}" data-action="rec-view-mode" data-mode="sessionSeat">🪑 コマ別・進度＆座席</button>
+    </div>${renderClassPicker()}<div class="sub-tabs">
+      <button type="button" class="sub-tab ${recordSubTab==='list'?'active':''}" data-action="rec-sub" data-sub="list">一覧・入力表</button>
+      <button type="button" class="sub-tab ${recordSubTab==='tests'?'active':''}" data-action="rec-sub" data-sub="tests">テスト成績</button>
+      <button type="button" class="sub-tab ${recordSubTab==='history'?'active':''}" data-action="rec-sub" data-sub="history">評価履歴</button>
+      <button type="button" class="sub-tab ${recordSubTab==='compare'?'active':''}" data-action="rec-sub" data-sub="compare">学年比較</button>
+    </div>${body}`;
+  }
+
+  /* ⑤ 予定（月間予定 / 固定の週間時間割 切替対応） */
+  function renderCalendar() {
+    const switcher = `
+      <div class="seg" style="margin-bottom:10px">
+        <button type="button" class="${calViewMode==='month'?'active':''}" data-action="cal-view" data-view="month">📅 月間予定</button>
+        <button type="button" class="${calViewMode==='week'?'active':''}" data-action="cal-view" data-view="week">🗓 週間時間割（固定）</button>
+      </div>`;
+
+    if (calViewMode === 'week') {
+      const todayDow = DAYS[today.getDay()];
+      const isWeekFit = weekViewMode === 'fit';
+      return `${switcher}
+        <div class="card">
+          <div class="card-title">
+            <span>固定の週間時間割（${getActiveDays()[0]}〜${getActiveDays()[getActiveDays().length-1]}・${getPeriodList()[0]}〜${getPeriodList()[getPeriodList().length-1]}限）</span>
+            <div class="seg" style="width:124px;flex-shrink:0">
+              <button type="button" class="${!isWeekFit?'active':''}" data-action="week-view" data-view="zoom">拡大</button>
+              <button type="button" class="${isWeekFit?'active':''}" data-action="week-view" data-view="fit">1画面</button>
+            </div>
+          </div>
+          <div class="${isWeekFit?'':'table-wrap'}">
+            <table class="week-table ${isWeekFit?'fit-mode':''}">
+              <thead>
+                <tr>
+                  <th>限</th>
+                  ${getActiveDays().map(d => `<th class="${d===todayDow?'today-col':''}">${d}${d===todayDow?'(今)':''}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${getPeriodList().map(p => `<tr>
+                  <td class="period-col">${p}</td>
+                  ${getActiveDays().map(d => {
+                    const item = state.timetable[d]?.[p];
+                    const isToday = d === todayDow;
+                    return `<td class="week-cell ${item?'filled':''} ${isToday?'today-col':''}" data-action="open-week-slot-edit" data-day="${d}" data-period="${p}">
+                      ${item ? `<span class="wk-cls">${esc(item.classId)}</span><span class="wk-sub">${esc(item.subject||'')}</span>` : `<span class="wk-empty">＋</span>`}
+                    </td>`;
+                  }).join('')}
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="muted" style="margin-top:8px">※ここで登録した固定時間割は、「ホーム」の本日の授業と「月間予定」に自動で反映されます。</div>
+        </div>`;
+    }
+
+    const first = new Date(calYear, calMonth, 1);
+    const startOffset = (first.getDay() + 6) % 7;
+    const startDate = new Date(calYear, calMonth, 1 - startOffset);
+    const todayStr = toDateStr(today);
+    const cells = [];
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i);
+      const ds = toDateStr(d);
+      const dow = d.getDay();
+      const dowCls = dow === 6 ? 'sat' : dow === 0 ? 'sun' : '';
+      const ov = state.calendarOverrides[ds];
+      const dayMemos = state.calendarMemos[ds] || [];
+      const labels = [];
+      if (ov?.code) labels.push(`<span class="cal-label override">${esc(ov.code)}</span>`);
+      dayMemos.forEach(m => {
+        const bg = m.color || '#1e293b';
+        labels.push(`<span class="cal-label" style="background:${esc(bg)}">${esc(m.text)}</span>`);
+      });
+      const maxShow = 4;
+      const shownLabels = labels.slice(0, maxShow).join('');
+      const moreHtml = labels.length > maxShow ? `<span class="cal-more">+${labels.length - maxShow}件</span>` : '';
+      cells.push(`<div class="cal-cell ${d.getMonth()!==calMonth?'other':''} ${ds===selectedDateStr?'selected':''} ${ds===todayStr?'today':''}" data-action="pick-cal-date" data-date="${ds}">
+        <div class="cal-num ${dowCls}"><span>${d.getDate()}</span></div>
+        <div class="cal-labels">${shownLabels}${moreHtml}</div>
+      </div>`);
+    }
+    const sched = getDaySchedule(selectedDateStr);
+    const memos = state.calendarMemos[selectedDateStr] || [];
+    const selOv = state.calendarOverrides[selectedDateStr] || {};
+    return `${switcher}
+      <div class="card" style="padding:10px 6px">
+        <div class="card-title" style="padding:0 6px"><button type="button" class="btn btn-sm" data-action="cal-nav" data-dir="-1">◀</button><span style="font-size:17px">${calYear}年${calMonth+1}月</span><button type="button" class="btn btn-sm" data-action="cal-nav" data-dir="1">▶</button></div>
+        <div class="cal-head"><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div class="sat">土</div><div class="sun">日</div></div>
+        <div class="cal-grid">${cells.join('')}</div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>${selectedDateStr} の時間割</span><button type="button" class="btn btn-sm" data-action="open-swap-code">曜日振替コード</button></div>
+        ${selOv.code?`<div class="muted" style="margin-bottom:6px">適用コード: <strong>${esc(selOv.code)}</strong></div>`:''}
+        ${getPeriodList().map(p => {
+          const item = sched[p];
+          return `<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)">
+            <div><strong>${p}限</strong>　${item?`${esc(item.classId)} <span class="badge">${esc(item.subject||'')}</span>`:'<span class="muted">空き</span>'}</div>
+            <button type="button" class="btn btn-sm" data-action="open-cal-period-edit" data-period="${p}">変更</button>
+          </div>`;
+        }).join('')}
+        ${memos.length ? `<div style="margin-top:8px"><div class="muted" style="margin-bottom:4px">この日の予定・メモ</div>${memos.map(m => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0"><span class="cal-label" style="display:inline-block;width:auto;max-width:75%;font-size:11.5px;padding:3px 8px;border-radius:5px;background:${esc(m.color||'#1e293b')}">${esc(m.text)}</span><button type="button" class="btn btn-sm" data-action="del-cal-memo" data-id="${m.id}">削除</button></div>`).join('')}</div>` : ''}
+      </div>`;
+  }
+
+  function renderSettings() {
+    const counts = getDataCounts();
+    let panelHtml = '';
+    if (settingsPanel === 'summary') {
+      panelHtml = `<div class="card"><div class="card-title"><span>⚙️ 設定概要</span><span class="badge">Ver.3.18</span></div>
+        <div class="muted" style="line-height:1.65">
+          ・テーマ：<strong>${esc(ALL_THEMES.find(t=>t.id===state.settings.theme)?.name||state.settings.theme)}</strong> ／ 背景：<strong>${state.settings.mode==='light'?'ライト':state.settings.mode==='warm'?'ウォーム':'ダーク'}</strong><br>
+          ・切替アニメ：<strong>${state.settings.transition==='slide'?'スライド':state.settings.transition==='fade'?'フェード':'なし'}</strong>（動作：${state.settings.motion==='off'?'オフ':state.settings.motion==='subtle'?'控えめ':'標準'}）<br>
+          ・保存状況：名簿 <strong>${counts.students}名</strong> ／ 座席 <strong>${counts.seats}席</strong> ／ 進度 <strong>${counts.progresses}件</strong><br>
+          ・学校区分（学年数）：<strong>${getSchoolYears()}年制（1年〜${getSchoolYears()}年）</strong><br>
+          ・時限・曜日設定：<strong>${getPeriodList()[0]}〜${getPeriodList()[getPeriodList().length-1]}限 ／ ${getActiveDays().join('・')}</strong><br>
+          ・進度と座席の連動：<strong>${state.settings.syncProgressSeat!==false?'オン（誤評価防止）':'オフ（個別切替）'}</strong><br>
+          ・ロック：<strong>${state.security.enabled?'有効（復旧コード設定済み）':'未設定'}</strong>${lastUpdateCheckMsg ? `<br>・更新確認：<strong>${esc(lastUpdateCheckMsg)}</strong>` : ''}
+        </div>
+        <div class="btn-row" style="margin-top:10px">
+          <button type="button" class="btn btn-sm btn-primary" data-action="open-settings-panel" data-panel="initial">🧭 初期設定を開く</button>
+          <button type="button" class="btn btn-sm" data-action="check-update">🔄 更新を確認</button>
+          ${deferredInstallPrompt ? `<button type="button" class="btn btn-sm btn-accent" data-action="pwa-install">📲 アプリをインストール</button>` : (isIOSDevice() && !isStandaloneApp()) ? `<button type="button" class="btn btn-sm btn-accent" data-action="show-install-guide">📲 ホーム画面に追加</button>` : ''}
+          <span class="muted">右下の <strong>「＋」</strong> からも開けます。</span>
+        </div>
+      </div>`;
+    } else if (settingsPanel === 'initial') {
+      const subList = getSubjectList();
+      const yrs = getSchoolYears();
+      const resetSnap = getResetUndoSnapshot();
+      const undoBanner = resetSnap ? `<div class="alert-banner warn" style="margin-bottom:12px"><span>↩ 直前の操作「${esc(resetSnap.label)}（${esc(resetSnap.ts)}）」の前に戻せます。</span><button type="button" class="btn btn-sm btn-primary" data-action="undo-reset">1つ前に戻る</button></div>` : '';
+      panelHtml = `${undoBanner}<div class="card"><div class="card-title"><span>🧭 初期設定（学制・担当科目）</span><button type="button" class="btn btn-sm" data-action="open-settings-panel" data-panel="summary">戻る</button></div>
+        <div class="muted" style="margin-bottom:10px;line-height:1.5">日常操作で誤って変更しないよう、学制（学年数）と担当科目の設定をこの画面にまとめています。</div>
+        <div class="field" style="margin-bottom:14px">
+          <label>学制・学年数（3年制・6年制・9年制）</label>
+          <div class="seg">
+            <button type="button" class="${yrs===3?'active':''}" data-action="set-school-years" data-years="3">3年制</button>
+            <button type="button" class="${yrs===6?'active':''}" data-action="set-school-years" data-years="6">6年制</button>
+            <button type="button" class="${yrs===9?'active':''}" data-action="set-school-years" data-years="9">9年制</button>
+          </div>
+          <div class="muted" style="margin-top:4px">※小学校は「6年制」、小中一貫・義務教育学校は「9年制」、中学・高校は「3年制」を選べます。</div>
+        </div>
+        <div class="field" style="margin-bottom:14px">
+          <label>時限の範囲（0限・7限などの設定）</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div>
+              <div class="muted" style="margin-bottom:3px">開始時限</div>
+              <div class="seg">
+                <button type="button" class="${Number(state.settings.periodStart)===0?'active':''}" data-action="set-period-start" data-val="0">0限から</button>
+                <button type="button" class="${Number(state.settings.periodStart)!==0?'active':''}" data-action="set-period-start" data-val="1">1限から</button>
+              </div>
+            </div>
+            <div>
+              <div class="muted" style="margin-bottom:3px">終了時限</div>
+              <select id="periodEndSel" class="select" data-action="set-period-end">
+                ${[5,6,7,8].map(p=>`<option value="${p}" ${Number(state.settings.periodEnd||6)===p?'selected':''}>${p}限まで</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="muted" style="margin-top:4px">現在：<strong>${getPeriodList()[0]}限 〜 ${getPeriodList()[getPeriodList().length-1]}限</strong>（週間予定表・座席・記録表に自動反映）</div>
+        </div>
+        <div class="field" style="margin-bottom:6px">
+          <label>土日の授業・週間予定表の表示</label>
+          <div style="display:flex;gap:16px;align-items:center;padding:6px 0">
+            <label style="display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--text);font-weight:700"><input type="checkbox" ${state.settings.hasSat!==false?'checked':''} data-action="toggle-has-sat"> 土曜日を含める</label>
+            <label style="display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--text);font-weight:700"><input type="checkbox" ${state.settings.hasSun===true?'checked':''} data-action="toggle-has-sun"> 日曜日を含める</label>
+          </div>
+          <div class="muted">現在の表示曜日：<strong>${getActiveDays().join('・')}</strong></div>
+        </div>
+      </div>
+      <div class="card"><div class="card-title"><span>📚 担当科目の管理</span><span class="badge">${subList.length}科目</span></div>
+        <div class="muted" style="margin-bottom:8px">ここで登録した科目が、週間予定・進度記録のプルダウン候補に表示されます。</div>
+        <div class="btn-row" style="margin-bottom:8px">
+          <input id="newSubInp" class="input" style="flex:1" placeholder="例: 倫理・探究・算数など">
+          <button type="button" class="btn btn-primary" data-action="add-subject">＋ 追加</button>
+        </div>
+        <div class="btn-row" style="gap:6px">${subList.map(s => `<span class="badge" style="padding:4px 8px;gap:5px">${esc(s)} <button type="button" style="border:none;background:transparent;color:var(--text-muted);padding:0;font-weight:800" data-action="del-subject" data-sub="${esc(s)}">×</button></span>`).join('')}</div>
+      </div>`;
+    } else if (settingsPanel === 'appearance') {
+      panelHtml = `<div class="card"><div class="card-title"><span>🎨 外観・テーマ（16色）</span><button type="button" class="btn btn-sm" data-action="open-settings-panel" data-panel="summary">戻る</button></div>
+        ${THEME_GROUPS.map(grp => `<div class="field"><label>${grp.label}</label><div class="swatch-grid">
+          ${grp.items.map(t => `<button type="button" class="swatch ${state.settings.theme===t.id?'active':''}" data-action="set-theme" data-theme="${t.id}"><span class="swatch-dot" style="background:${t.color}"></span><span>${t.name}</span></button>`).join('')}
+        </div></div>`).join('')}
+        <div class="field"><label>明るさ / 背景モード</label><div class="seg">
+          <button type="button" class="${state.settings.mode==='light'?'active':''}" data-action="set-mode" data-mode="light">ライト</button>
+          <button type="button" class="${state.settings.mode==='warm'?'active':''}" data-action="set-mode" data-mode="warm">ウォーム</button>
+          <button type="button" class="${state.settings.mode==='dark'?'active':''}" data-action="set-mode" data-mode="dark">ダーク</button>
+        </div></div></div>`;
+    } else if (settingsPanel === 'motion') {
+      panelHtml = `<div class="card"><div class="card-title"><span>🎚 動作・操作感</span><button type="button" class="btn btn-sm" data-action="open-settings-panel" data-panel="summary">戻る</button></div>
+        <div class="field"><label>画面切り替えスタイル</label><div class="seg">
+          <button type="button" class="${state.settings.transition==='slide'?'active':''}" data-action="set-transition" data-val="slide">スライド</button>
+          <button type="button" class="${state.settings.transition==='fade'?'active':''}" data-action="set-transition" data-val="fade">フェード</button>
+          <button type="button" class="${state.settings.transition==='none'?'active':''}" data-action="set-transition" data-val="none">なし</button>
+        </div></div>
+        <div class="field"><label>アニメーションの加減</label><div class="seg">
+          <button type="button" class="${state.settings.motion==='off'?'active':''}" data-action="set-motion" data-motion="off">オフ</button>
+          <button type="button" class="${state.settings.motion==='subtle'?'active':''}" data-action="set-motion" data-motion="subtle">控えめ</button>
+          <button type="button" class="${state.settings.motion==='normal'?'active':''}" data-action="set-motion" data-motion="normal">標準</button>
+        </div></div>
+        <div class="field"><label><input type="checkbox" ${state.settings.osMotionSync?'checked':''} data-action="toggle-os-motion"> OSの「動きを減らす」設定に自動連動</label></div>
+        <div class="field"><label>ボタン・文字サイズ</label><div class="seg">
+          <button type="button" class="${state.settings.size==='compact'?'active':''}" data-action="set-size" data-size="compact">小さめ</button>
+          <button type="button" class="${state.settings.size==='standard'?'active':''}" data-action="set-size" data-size="standard">標準</button>
+          <button type="button" class="${state.settings.size==='large'?'active':''}" data-action="set-size" data-size="large">大きめ</button>
+        </div></div>
+        <div class="field"><label><input type="checkbox" ${state.settings.haptic?'checked':''} data-action="toggle-haptic"> タップ時の振動フィードバック（対応端末）</label></div>
+        <div class="field"><label><input type="checkbox" ${state.settings.syncProgressSeat!==false?'checked':''} data-action="toggle-sync-ps"> 「進度」と「座席表」のクラス・コマを連動させる（授業中の誤評価防止）</label></div>
+        <div id="slidePreviewBox" style="background:var(--surface-sub);border-radius:10px;padding:10px;text-align:center;font-weight:700;margin-bottom:8px">プレビュー枠（ここで動きを確認）</div>
+        <button type="button" class="btn btn-accent" style="width:100%" data-action="test-motion">スライド動作をテスト</button>
+      </div>`;
+    } else if (settingsPanel === 'eval') {
+      panelHtml = `<div class="card"><div class="card-title"><span>🏷 評価ボタン管理</span><button type="button" class="btn btn-sm" data-action="open-settings-panel" data-panel="summary">戻る</button></div>
+        ${state.evalButtons.map((b, i) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid var(--border)"><div><strong>${esc(b.icon)} ${esc(b.label)}</strong> <span class="badge ${b.delta>0?'badge-ok':'badge-danger'}">${b.delta>0?'+':''}${b.delta}</span></div><div class="btn-row"><button type="button" class="btn btn-sm" data-action="move-eval" data-idx="${i}" data-dir="-1">↑</button><button type="button" class="btn btn-sm" data-action="move-eval" data-idx="${i}" data-dir="1">↓</button><button type="button" class="btn btn-sm ${b.active?'btn-primary':''}" data-action="toggle-eval-btn" data-id="${b.id}">${b.active?'有効':'追加'}</button></div></div>`).join('')}
+        <div style="margin-top:10px;display:grid;grid-template-columns:56px 1fr 72px;gap:6px"><input id="newEvIcon" class="input" value="✨"><input id="newEvLabel" class="input" placeholder="ボタン名"><input id="newEvDelta" class="input" type="number" value="1"></div>
+        <div class="btn-row" style="margin-top:8px"><button type="button" class="btn btn-primary" data-action="add-eval-btn">＋ カスタム追加</button><button type="button" class="btn" data-action="reset-eval-btn">初期プリセットに戻す</button></div></div>`;
+    } else if (settingsPanel === 'roster') {
+      const rCls = getActiveClass();
+      panelHtml = `<div class="card"><div class="card-title"><span>🪑 座席・名簿管理</span><button type="button" class="btn btn-sm" data-action="open-settings-panel" data-panel="summary">戻る</button></div>${renderClassPicker()}
+        <div class="field"><label>座席の行数・列数（現在 ${rCls.rows}行 × ${rCls.cols}列 ＝ ${rCls.rows * rCls.cols}席 ／ 名簿 ${rCls.students.length}名）</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end">
+            <div><div class="muted" style="margin-bottom:3px">行数</div><select id="seatRowsSel" class="select">${[3,4,5,6,7,8,9,10,12].map(n=>`<option value="${n}" ${rCls.rows===n?'selected':''}>${n}行</option>`).join('')}</select></div>
+            <div><div class="muted" style="margin-bottom:3px">列数</div><select id="seatColsSel" class="select">${[3,4,5,6,7,8,9,10].map(n=>`<option value="${n}" ${rCls.cols===n?'selected':''}>${n}列</option>`).join('')}</select></div>
+            <button type="button" class="btn btn-primary" data-action="apply-seat-size">変更</button>
+          </div>
+          <div class="muted" style="margin-top:4px">既存の配置は可能な限り保持します。縮小で席を失った生徒は未配置になります。</div>
+        </div>
+        <div class="field"><label>名簿一括貼り付け（1行1名・Excelコピペ可）</label><textarea id="bulkRosterText" class="textarea" placeholder="佐藤 葵&#10;鈴木 陽翔"></textarea></div>
+        <div class="muted" style="margin-bottom:8px">同姓同名の既存生徒は、平常点・メモ・座席・班・提出物を引き継ぎます。人数が座席数を超える場合は行数を自動で増やします。</div>
+        <div class="btn-row"><button type="button" class="btn btn-primary" data-action="import-roster">名簿を登録（自動配置）</button><button type="button" class="btn btn-danger" data-action="reset-seats-only">全座席をリセット（名簿保持）</button></div></div>`;
+    } else if (settingsPanel === 'timetable') {
+      const subList = getSubjectList().filter(s => s !== 'その他');
+      const ttSubOpts = [...subList, 'その他'];
+      panelHtml = `<div class="card"><div class="card-title"><span>🗓 時間割・クラス登録</span><button type="button" class="btn btn-sm" data-action="open-settings-panel" data-panel="summary">戻る</button></div>
+        <div class="muted" style="margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>学制（${getSchoolYears()}年制）・担当科目の変更は「初期設定」へ移動しました。</span>
+          <button type="button" class="btn btn-sm" data-action="open-settings-panel" data-panel="initial">初期設定へ</button>
+        </div>
+        <div class="btn-row" style="margin-bottom:8px">
+          <select id="ttDay" class="select" style="width:74px">${getActiveDays().map(d=>`<option>${d}</option>`).join('')}</select>
+          <select id="ttPeriod" class="select" style="width:74px">${getPeriodList().map(p=>`<option value="${p}">${p}限</option>`).join('')}</select>
+          <select id="ttClass" class="select" style="flex:1">${getAllClassIds().map(c=>`<option ${c===state.selectedClass?'selected':''}>${c}</option>`).join('')}</select>
+          <select id="ttSubject" class="select tt-sub-sel" style="flex:1">${ttSubOpts.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select>
+        </div>
+        <div id="ttSubCustomWrap" class="field hidden" style="margin-bottom:8px">
+          <label>科目名を入力（その他・任意）</label>
+          <input id="ttSubCustom" class="input" type="text" placeholder="例: 総合的な学習の時間 / 特別活動">
+        </div>
+        <div class="btn-row" style="margin-bottom:10px">
+          <button type="button" class="btn btn-primary" style="flex:1" data-action="save-timetable-slot">時間割へ登録</button>
+          <button type="button" class="btn" data-action="jump-week-view">週間表で開く</button>
+        </div>
+        ${getActiveDays().map(d => { const slots = Object.keys(state.timetable[d]||{}).map(Number).sort((a,b)=>a-b); return slots.length ? `<div style="padding:5px 0;border-bottom:1px solid var(--border);font-size:12px"><strong>${d}</strong>: ${slots.map(p=>`${p}限 ${esc(state.timetable[d][p].classId)}(${esc(state.timetable[d][p].subject||'')})`).join(' / ')}</div>` : ''; }).join('') || '<div class="muted">週間時間割は未登録です。</div>'}</div>`;
+    } else if (settingsPanel === 'demo') {
+      panelHtml = `<div class="card"><div class="card-title"><span>🧪 デモモード切替</span><button type="button" class="btn btn-sm" data-action="open-settings-panel" data-panel="summary">戻る</button></div><div class="muted" style="margin-bottom:10px;line-height:1.5">本番データとは完全分離されています。デモモードを開始するたびに、初回セット済みのサンプルデータで開くため、同僚や知人への紹介時にも安心して操作できます。</div><div style="display:flex;flex-direction:column;gap:8px"><button type="button" class="btn btn-accent" style="width:100%" data-action="toggle-demo">${isDemo?'本番モードへ戻る':'デモモードを開始する（サンプル表示）'}</button>${isDemo?`<button type="button" class="btn" style="width:100%" data-action="reset-demo-sample">サンプルデータを初期状態に戻す</button>`:''}</div></div>`;
+    } else if (settingsPanel === 'data') {
+      panelHtml = `<div class="card"><div class="card-title"><span>💾 データ・CSV/JSON出力</span><button type="button" class="btn btn-sm" data-action="open-settings-panel" data-panel="summary">戻る</button></div><div class="muted" style="margin-bottom:8px">最終バックアップ：${state.lastBackupAt ? new Date(state.lastBackupAt).toLocaleString('ja-JP') : '未保存'}</div><div class="btn-row"><button type="button" class="btn btn-primary" data-action="export-json">JSONバックアップ保存</button><button type="button" class="btn btn-primary" data-action="export-all-csv">全クラス一括CSV出力</button></div><div class="field" style="margin-top:12px"><label>JSONバックアップから復元</label><input id="importJsonFile" type="file" accept=".json" class="input"></div></div>`;
+    } else if (settingsPanel === 'lock') {
+      panelHtml = `<div class="card"><div class="card-title"><span>🔐 ロック・復旧コード</span><button type="button" class="btn btn-sm" data-action="open-settings-panel" data-panel="summary">戻る</button></div>
+        ${pendingRecoveryPlain ? `<div class="alert-banner warn" style="flex-direction:column;align-items:stretch"><div><strong>発行された復旧コード（必ず控えてください）</strong></div><div style="font-size:18px;font-weight:900;letter-spacing:.08em;text-align:center;padding:8px;background:var(--surface);border-radius:8px;color:var(--text)">${esc(pendingRecoveryPlain)}</div><button type="button" class="btn btn-sm btn-primary" data-action="copy-recovery">復旧コードをコピー</button></div>` : ''}
+        <div class="field"><label>新しいパスワード / PIN（4文字以上）</label><input id="newPassInp" class="input" type="password" placeholder="例: 1234"></div>
+        <div class="muted" style="margin-bottom:10px;line-height:1.5">※パスワード設定後は、アプリを閉じる・別アプリへ切り替える・画面をロックするなど、<strong>次に画面を開くたびに自動でロック</strong>されます。</div>
+        <div class="alert-banner warn" style="margin-bottom:10px"><span>⚠️ このロックは<strong>覗き見防止</strong>のためのものです。データ自体は端末内（localStorage）に平文で保存されるため、端末やブラウザを直接操作できる人からは保護されません。大切なデータはJSONバックアップも併用してください。</span></div>
+        <div class="field"><label>自動ロック（開いたまま無操作の分数）</label><select id="autoLockSel" class="select">${[0,5,10,30].map(m=>`<option value="${m}" ${Number(state.settings.autoLockMin)===m?'selected':''}>${m===0?'無効':m+'分'}</option>`).join('')}</select></div>
+        <div class="btn-row"><button type="button" class="btn btn-primary" data-action="save-password">${state.security.enabled?'パスワード変更＆復旧コード再発行':'パスワード有効化＆復旧コード発行'}</button>${state.security.enabled?`<button type="button" class="btn btn-danger" data-action="disable-password">ロックを解除</button>`:''}</div></div>`;
+    } else if (settingsPanel === 'reset') {
+      const resetSnap = getResetUndoSnapshot();
+      const undoBtn = resetSnap
+        ? `<button type="button" class="btn btn-primary" data-action="undo-reset">↩ 1つ前に戻る（${esc(resetSnap.label)}・${esc(resetSnap.ts)} の直前へ復元）</button>`
+        : `<div class="muted" style="font-size:11.5px;text-align:center">※下の操作を実行すると、ここに「1つ前に戻る」ボタンが表示されます。</div>`;
+      panelHtml = `<div class="card"><div class="card-title"><span>🗑️ 初期化・リセット</span><button type="button" class="btn btn-sm" data-action="open-settings-panel" data-panel="summary">戻る</button></div><div class="muted" style="margin-bottom:10px">現在のデータ：名簿 ${counts.students}名 ／ 座席 ${counts.seats}席 ／ 進度 ${counts.progresses}件 ／ テスト ${counts.tests}件</div><div style="display:flex;flex-direction:column;gap:8px">${undoBtn}<button type="button" class="btn btn-danger" data-action="open-sample-reset">サンプルデータを全消去（ゼロから開始）</button><button type="button" class="btn" data-action="open-newyear-reset">新年度リセット（名簿・設定保持）</button><button type="button" class="btn" data-action="reseed-sample">チュートリアル用サンプルを再投入</button></div></div>`;
+    }
+    return panelHtml;
+  }
+
+  function render() {
+    applyAppearance();
+    const root = document.getElementById('appRoot');
+    root.classList.remove('anim-slide-right','anim-slide-left','anim-fade');
+    if (lastAnimClass) { void root.offsetWidth; root.classList.add(lastAnimClass); lastAnimClass = ''; }
+
+    try {
+      if (activeTab === 'home') root.innerHTML = renderHome();
+      else if (activeTab === 'progress') root.innerHTML = renderProgress();
+      else if (activeTab === 'seat') root.innerHTML = renderSeat();
+      else if (activeTab === 'record') root.innerHTML = renderRecord();
+      else if (activeTab === 'calendar') root.innerHTML = renderCalendar();
+      else root.innerHTML = renderSettings();
+    } catch (err) {
+      console.error(err);
+      root.innerHTML = `<div class="card">
+        <div class="card-title"><span>⚠️ 画面の表示中にエラーが発生しました</span></div>
+        <div class="muted" style="margin-bottom:10px">以前の保存データ形式との不整合が原因の可能性があります。下のボタンでデータ構造を修復して再表示できます。</div>
+        <div class="muted" style="margin-bottom:10px;word-break:break-all">詳細: ${esc(err && err.message ? err.message : err)}</div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" data-action="repair-state">データを修復して再表示</button>
+          <button type="button" class="btn" data-action="open-settings-panel" data-panel="data">設定・バックアップを開く</button>
+        </div>
+      </div>`;
+    }
+
+    document.querySelectorAll('#bottomNav .nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === activeTab));
+
+    const fabSlot = document.getElementById('fabSlot');
+    if (activeTab === 'calendar' && calViewMode === 'month') {
+      fabSlot.innerHTML = `<button type="button" class="fab" data-action="open-cal-memo-modal" aria-label="予定メモを追加">＋</button>`;
+    } else if (activeTab === 'settings') {
+      fabSlot.innerHTML = `<button type="button" class="fab" data-action="toggle-pill" aria-label="設定メニューを開く">${pillOpen?'×':'＋'}</button>`;
+    } else {
+      fabSlot.innerHTML = '';
+    }
+
+    const overlay = document.getElementById('pillOverlay');
+    if (activeTab === 'settings' && pillOpen) {
+      const items = [
+        ['initial','🧭 初期設定'], ['appearance','🎨 外観・テーマ'], ['motion','🎚 動作・操作感'], ['eval','🏷 評価ボタン'],
+        ['roster','🪑 座席・名簿'], ['timetable','🗓 時間割・クラス'], ['demo','🧪 デモモード'],
+        ['data','💾 データ・出力'], ['lock','🔐 ロック・復旧'], ['reset','🗑️ 初期化・リセット']
+      ];
+      overlay.innerHTML = items.map(([k,label]) => `<button type="button" class="pill-item" data-action="open-settings-panel" data-panel="${k}">${label}</button>`).join('');
+      overlay.classList.remove('hidden');
+    } else { overlay.classList.add('hidden'); overlay.innerHTML = ''; }
+
+    renderLockScreen();
+  }
+
+  function openModal(html) { document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop" data-action="backdrop-close"><div class="modal-box">${html}</div></div>`; }
+  function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
+
+  function openStudentModal(sid) {
+    const cls = getActiveClass(); const st = cls.students.find(s => s.id === sid);
+    if (!st) return;
+    const activeEvs = state.evalButtons.filter(b => b.active);
+    openModal(`<div class="modal-head"><h3 id="studentModalTitle">${st.number}. ${esc(st.name)}（${st.points>0?'+':''}${st.points}）</h3><div class="btn-row"><button type="button" class="btn btn-sm" data-action="goto-eval-settings">⚙ 評価ボタン</button><button type="button" class="btn btn-sm" data-action="close-modal">×</button></div></div>
+      <div style="margin-bottom:8px;font-size:12px;font-weight:700;color:var(--ok)">加点・プラス</div>
+      <div class="eval-grid" style="margin-bottom:10px">${activeEvs.filter(b=>b.delta>=0).map(ev => `<button type="button" class="eval-btn plus" data-action="apply-eval" data-sid="${st.id}" data-bid="${ev.id}"><span>${ev.icon} ${esc(ev.label)}</span><span class="badge badge-ok">+${ev.delta}</span></button>`).join('')}</div>
+      <div style="margin-bottom:8px;font-size:12px;font-weight:700;color:var(--danger)">減点・注意</div>
+      <div class="eval-grid" style="margin-bottom:10px">${activeEvs.filter(b=>b.delta<0).map(ev => `<button type="button" class="eval-btn minus" data-action="apply-eval" data-sid="${st.id}" data-bid="${ev.id}"><span>${ev.icon} ${esc(ev.label)}</span><span class="badge badge-danger">${ev.delta}</span></button>`).join('')}</div>
+      <div class="field"><label>生徒メモ</label><textarea id="stMemoInp" class="textarea">${esc(st.memo||'')}</textarea></div>
+      <button type="button" class="btn btn-primary" style="width:100%" data-action="save-student-memo" data-id="${st.id}">メモを保存</button>`);
+  }
+
+  function openSampleResetModal() {
+    const c = getDataCounts();
+    openModal(`<div class="modal-head"><h3>サンプルデータを全消去</h3><button type="button" class="btn btn-sm" data-action="close-modal">×</button></div>
+      <div class="muted" style="line-height:1.6;margin-bottom:10px"><strong>消去されるデータ（すべて0になります）：</strong><br>・名簿 ${c.students}名 ／ 座席配置 ${c.seats}席 ／ 班・出欠・提出物<br>・進度 ${c.progresses}件 ／ クラスメモ ${c.memos}件 ／ 評価履歴 ${c.history}件<br>・テスト ${c.tests}件 ／ 時間割 ${c.ttCount}コマ<br><br><strong>保持される設定：</strong>テーマ・背景・動作・評価ボタン・ロック設定</div>
+      <div class="btn-row" style="margin-bottom:10px"><button type="button" class="btn btn-sm" data-action="export-json">念のためJSON保存</button></div>
+      <label style="display:flex;gap:6px;align-items:center;font-size:12.5px;margin-bottom:12px"><input type="checkbox" id="confirmSampleDel"> 上記のデータをすべて消去することを確認しました</label>
+      <button type="button" class="btn btn-danger" style="width:100%" data-action="exec-sample-reset">完全に全消去する</button>`);
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  }
+
+  document.addEventListener('click', async (e) => {
+    const target = e.target.closest('[data-action]');
+    if (!target) return;
+    const act = target.dataset.action;
+    if (act === 'backdrop-close' && e.target !== target) return;
+    resetIdleTimer();
+
+    if (act === 'tab') {
+      const next = target.dataset.tab;
+      if (next === 'calendar' && activeTab === 'calendar') {
+        const nextView = calViewMode === 'month' ? 'week' : 'month';
+        setTransitionAnim(nextView === 'week' ? 'right' : 'left');
+        calViewMode = nextView;
+        pillOpen = false; haptic(12); render();
+        return;
+      }
+      if (next === 'record' && activeTab === 'record') {
+        const nextView = recordViewMode === 'main' ? 'sessionSeat' : 'main';
+        setTransitionAnim(nextView === 'sessionSeat' ? 'right' : 'left');
+        recordViewMode = nextView;
+        pillOpen = false; haptic(12); render();
+        return;
+      }
+      if (next !== activeTab) {
+        const dir = TAB_ORDER.indexOf(next) >= TAB_ORDER.indexOf(activeTab) ? 'right' : 'left';
+        setTransitionAnim(dir);
+      }
+      activeTab = next; pillOpen = false; haptic(12); render();
+    } else if (act === 'week-view') {
+      weekViewMode = target.dataset.view === 'fit' ? 'fit' : 'zoom';
+      haptic(12); render();
+    } else if (act === 'cal-view') {
+      const next = target.dataset.view;
+      if (next !== calViewMode) setTransitionAnim(next === 'week' ? 'right' : 'left');
+      calViewMode = next; haptic(12); render();
+    } else if (act === 'jump-week-view') {
+      setTransitionAnim('left'); activeTab = 'calendar'; calViewMode = 'week'; render();
+    } else if (act === 'open-week-slot-edit') {
+      const d = target.dataset.day, p = Number(target.dataset.period);
+      const cur = state.timetable[d]?.[p] || {};
+      const subList = getSubjectList().filter(s => s !== 'その他');
+      const wkSubOpts = [...subList, 'その他'];
+      const curSubVal = String(cur.subject || '').trim();
+      const isOther = !!curSubVal && !subList.includes(curSubVal);
+      const selSub = isOther ? 'その他' : (curSubVal || (subList[0] || 'その他'));
+      openModal(`<div class="modal-head"><h3>固定時間割：${d}曜 ${p}限</h3><button type="button" class="btn btn-sm" data-action="close-modal">×</button></div>
+        <div class="field"><label>クラス</label><select id="wkClass" class="select"><option value="">（空きコマ）</option>${getAllClassIds().map(c=>`<option ${cur.classId===c?'selected':''}>${c}</option>`).join('')}</select></div>
+        <div class="field"><label>科目</label><select id="wkSub" class="select wk-sub-sel">${wkSubOpts.map(s=>`<option value="${esc(s)}" ${s===selSub?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+        <div id="wkSubCustomWrap" class="field ${selSub==='その他'?'':'hidden'}"><label>科目名を入力（その他・任意）</label><input id="wkSubCustom" class="input" type="text" value="${esc(isOther ? (curSubVal==='その他'?'':curSubVal) : '')}" placeholder="例: 総合的な学習の時間 / 特別活動"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" style="flex:1" data-action="save-week-slot" data-day="${d}" data-period="${p}">保存</button>
+          ${cur.classId?`<button type="button" class="btn btn-danger" data-action="del-week-slot" data-day="${d}" data-period="${p}">削除</button>`:''}
+        </div>`);
+    } else if (act === 'save-week-slot') {
+      const d = target.dataset.day, p = Number(target.dataset.period);
+      const cid = document.getElementById('wkClass').value;
+      const selSub = document.getElementById('wkSub').value;
+      const customSub = (document.getElementById('wkSubCustom')?.value || '').trim();
+      const sub = selSub === 'その他' ? (customSub || 'その他') : selSub;
+      state.timetable[d] = state.timetable[d] || {};
+      if (!cid) delete state.timetable[d][p];
+      else state.timetable[d][p] = { classId: cid, subject: sub };
+      saveState(); closeModal(); render(); showToast(`${d}曜 ${p}限を保存しました`);
+    } else if (act === 'del-week-slot') {
+      const d = target.dataset.day, p = Number(target.dataset.period);
+      if (state.timetable[d]) delete state.timetable[d][p];
+      saveState(); closeModal(); render(); showToast(`${d}曜 ${p}限を削除しました`);
+    } else if (act === 'pick-grade') {
+      const curClassNum = Number((getEffectiveClass(activeTab).match(/年(\d+)組/) || [])[1] || 1);
+      setEffectiveClass(`${Number(target.dataset.grade)}年${curClassNum}組`, activeTab); saveState(); render();
+    } else if (act === 'pick-class') {
+      setEffectiveClass(target.dataset.class, activeTab); saveState(); render();
+    } else if (act === 'jump-class-tab') {
+      state.selectedClass = target.dataset.class; state.progressClass = target.dataset.class; state.seatClass = target.dataset.class;
+      if (target.dataset.period) { activeSessionDate = toDateStr(today); activeSessionPeriod = Number(target.dataset.period) || 1; }
+      syncClassAbsencesForSession(getActiveClass(), activeSessionDate, activeSessionPeriod);
+      setTransitionAnim('right'); activeTab = target.dataset.tab; saveState(); render();
+    } else if (act === 'toggle-pill') {
+      pillOpen = !pillOpen; haptic(14); render();
+    } else if (act === 'close-pill') {
+      if (e.target === target) { pillOpen = false; render(); }
+    } else if (act === 'open-settings-panel') {
+      setTransitionAnim(target.dataset.panel === 'summary' ? 'left' : 'right');
+      activeTab = 'settings'; settingsPanel = target.dataset.panel; pillOpen = false; render();
+    } else if (act === 'close-modal' || act === 'backdrop-close') {
+      closeModal();
+    } else if (act === 'set-theme') {
+      state.settings.theme = target.dataset.theme; saveState(); render();
+    } else if (act === 'set-mode') {
+      state.settings.mode = target.dataset.mode; saveState(); render();
+    } else if (act === 'set-motion') {
+      state.settings.motion = target.dataset.motion; saveState(); render();
+    } else if (act === 'set-transition') {
+      state.settings.transition = target.dataset.val; saveState(); render();
+    } else if (act === 'set-size') {
+      state.settings.size = target.dataset.size; saveState(); render();
+    } else if (act === 'set-period-start') {
+      const s = Number(target.dataset.val) === 0 ? 0 : 1;
+      state.settings.periodStart = s;
+      saveState(); render(); showToast(`開始時限を「${s}限」に設定しました`);
+    } else if (act === 'set-school-years') {
+      const yrs = Number(target.dataset.years);
+      if ([3, 6, 9].includes(yrs)) {
+        state.settings.schoolYears = yrs;
+        if (getGradeFromClass(state.selectedClass) > yrs) state.selectedClass = '1年1組';
+        if (state.progressClass && getGradeFromClass(state.progressClass) > yrs) state.progressClass = '1年1組';
+        if (state.seatClass && getGradeFromClass(state.seatClass) > yrs) state.seatClass = '1年1組';
+        saveState(); render(); showToast(`学年数を「${yrs}年制（1〜${yrs}年）」に変更しました`);
+      }
+    } else if (act === 'test-motion') {
+      haptic(28);
+      const box = document.getElementById('slidePreviewBox');
+      if (box) {
+        box.classList.remove('anim-slide-right','anim-fade','motion-pop');
+        void box.offsetWidth;
+        box.classList.add(state.settings.transition==='fade'?'anim-fade':state.settings.transition==='none'?'motion-pop':'anim-slide-right');
+      }
+      showToast(`動作「${state.settings.motion}」／切替「${state.settings.transition}」を確認しました`);
+    } else if (act === 'check-update') {
+      await checkForAppUpdate(true);
+    } else if (act === 'apply-app-update') {
+      await applyAppUpdate();
+    } else if (act === 'dismiss-update') {
+      updateDismissed = true;
+      renderUpdateBanner();
+    } else if (act === 'dismiss-install-guide') {
+      safeSet(INSTALL_DISMISS_KEY, String(Date.now() + 14 * 24 * 60 * 60 * 1000));
+      render();
+    } else if (act === 'show-install-guide') {
+      openInstallGuideModal();
+    } else if (act === 'pwa-install') {
+      if (!deferredInstallPrompt) {
+        if (isIOSDevice()) openInstallGuideModal();
+        else showToast('Chromeのメニュー（︙）から「アプリをインストール」を選んでください');
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      render();
+      if (outcome === 'accepted') showToast('インストールを開始しました');
+    } else if (act === 'quick-lock') {
+      if (isDemo) { showToast('デモ中はロックされません'); return; }
+      if (state.security.enabled) { appLocked = true; renderLockScreen('password'); }
+      else { activeTab = 'settings'; settingsPanel = 'lock'; render(); }
+    } else if (act === 'lock-mode-rec') { renderLockScreen('recovery'); }
+    else if (act === 'lock-mode-pass') { renderLockScreen('password'); }
+    else if (act === 'unlock-pass') {
+      const val = document.getElementById('passInput').value;
+      const ok = await verifySecret(`pass:${val}`, `${state.security.salt}:${val}`, state.security.salt, state.security.passHash);
+      if (ok) {
+        if (!String(state.security.passHash).startsWith('pbkdf2$')) {
+          state.security.passHash = await hashSecret(`pass:${val}`, state.security.salt); // 旧方式から移行
+          saveState();
+        }
+        appLocked = false; renderLockScreen(); showToast('ロックを解除しました');
+      }
+      else showToast('パスワードが違います');
+    } else if (act === 'unlock-recovery') {
+      const val = (document.getElementById('recInput').value || '').trim().toUpperCase();
+      const ok = await verifySecret(`rec:${val}`, `${state.security.salt}:REC:${val}`, state.security.salt, state.security.recoveryHash);
+      if (ok) {
+        state.security.enabled = false; state.security.passHash = null; state.security.recoveryHash = null;
+        appLocked = false; saveState(); render(); showToast('復旧コードでロックを解除しました');
+      } else showToast('復旧コードが一致しません');
+    } else if (act === 'save-password') {
+      const val = (document.getElementById('newPassInp').value || '').trim();
+      state.settings.autoLockMin = Number(document.getElementById('autoLockSel').value || 0);
+      state.settings.lockOnHide = true;
+      if (val.length < 4) { showToast('4文字以上のパスワードを入力してください'); return; }
+      const salt = generateSalt(), rec = generateRecoveryCode();
+      state.security = { enabled:true, salt, passHash: await hashSecret(`pass:${val}`, salt), recoveryHash: await hashSecret(`rec:${rec}`, salt) };
+      pendingRecoveryPlain = rec; saveState(); render(); showToast('パスワードと復旧コードを設定しました');
+    } else if (act === 'copy-recovery') {
+      if (pendingRecoveryPlain && navigator.clipboard) { await navigator.clipboard.writeText(pendingRecoveryPlain); showToast('復旧コードをコピーしました'); }
+    } else if (act === 'disable-password') {
+      if (!confirm('ロックを解除しますか？現在のパスワードと復旧コードは無効になります。')) return;
+      state.security = { enabled:false, salt:null, passHash:null, recoveryHash:null }; pendingRecoveryPlain = null; saveState(); render(); showToast('ロックを解除しました');
+    } else if (act === 'toggle-demo') {
+      isDemo = !isDemo; safeSet(MODE_KEY, isDemo ? 'demo' : 'prod');
+      undoStack = [];
+      if (isDemo) {
+        const freshDemo = seedSampleData(createBaseState(true));
+        safeSet(DEMO_KEY, JSON.stringify(freshDemo));
+        state = freshDemo;
+        appLocked = false; activeTab = 'home'; render();
+        showToast('デモモードを開始しました（初期サンプルデータ）');
+      } else {
+        state = loadState();
+        appLocked = false; activeTab = 'home'; render();
+        showToast('本番モードに戻りました');
+      }
+    } else if (act === 'reset-demo-sample') {
+      if (!isDemo) return;
+      const freshDemo = seedSampleData(createBaseState(true));
+      safeSet(DEMO_KEY, JSON.stringify(freshDemo));
+      state = freshDemo;
+      undoStack = [];
+      activeTab = 'home'; render();
+      showToast('デモ用サンプルを初期状態に戻しました');
+    } else if (act === 'open-memo-modal') {
+      openModal(`<div class="modal-head"><h3>クラスメモ追加</h3><button type="button" class="btn btn-sm" data-action="close-modal">×</button></div><div class="field"><textarea id="newMemoTxt" class="textarea"></textarea></div><button type="button" class="btn btn-primary" style="width:100%" data-action="save-memo">保存</button>`);
+    } else if (act === 'save-memo') {
+      const txt = (document.getElementById('newMemoTxt').value || '').trim(); if (!txt) return;
+      getActiveClass().memos.unshift({ id: uid('cm'), text: txt, pinned:false, createdAt: toDateStr(today) }); saveState(); closeModal(); render();
+    } else if (act === 'pin-memo') {
+      const m = getActiveClass().memos.find(x => x.id === target.dataset.id); if (m) m.pinned = !m.pinned; saveState(); render();
+    } else if (act === 'del-memo') {
+      const cls = getActiveClass(); cls.memos = cls.memos.filter(x => x.id !== target.dataset.id); saveState(); render();
+    } else if (act === 'add-progress') {
+      const pageVal = (document.getElementById('pgPage').value || '').trim();
+      const noteVal = (document.getElementById('pgNote').value || '').trim();
+      const storyVal = (document.getElementById('pgStory').value || '').trim();
+      const pgSubSel = document.getElementById('pgSubject').value || '';
+      const pgSubCustom = (document.getElementById('pgSubjectCustom')?.value || '').trim();
+      const pgSub = pgSubSel === 'その他' ? (pgSubCustom || 'その他') : pgSubSel;
+      const pgDate = document.getElementById('pgDate').value || toDateStr(today);
+      const pgPeriod = Number(document.getElementById('pgPeriod').value) || 1;
+      selectedProgressSubject = pgSubSel === 'その他' ? 'その他' : pgSub;
+      if (pgSubSel === 'その他') customProgressSubject = '';
+      if (state.settings.syncProgressSeat !== false) { activeSessionDate = pgDate; activeSessionPeriod = pgPeriod; }
+      getActiveClass('progress').progress.unshift({ id: uid('pg'), date: pgDate, period: pgPeriod, subject: pgSub, page: pageVal, note: noteVal, story: storyVal });
+      saveState(); render(); showToast('記録を保存しました');
+    } else if (act === 'del-progress') {
+      const cls = getActiveClass(); cls.progress = cls.progress.filter(x => x.id !== target.dataset.id); saveState(); render();
+    } else if (act === 'seat-mode') { seatMode = target.dataset.mode; render(); }
+    else if (act === 'seat-view') { state.settings.seatViewMode = target.dataset.view; saveState(); render(); }
+    else if (act === 'pick-group') { activeGroupNum = Number(target.dataset.group); render(); }
+    else if (act === 'scroll-seat') {
+      const w = document.getElementById('seatScrollWrap'); if (!w) return;
+      w.scrollLeft = target.dataset.pos === '0' ? 0 : target.dataset.pos === 'mid' ? (w.scrollWidth - w.clientWidth)/2 : w.scrollWidth;
+    } else if (act === 'toggle-absent') {
+      e.stopPropagation(); const cls = getActiveClass(), sid = target.dataset.id;
+      const sess = ensureSession(cls, activeSessionDate, activeSessionPeriod);
+      const cur = sess.attendance[sid] || 'present';
+      const next = ATTEND_ORDER[(ATTEND_ORDER.indexOf(cur) + 1) % ATTEND_ORDER.length];
+      sess.attendance[sid] = next;
+      syncClassAbsencesForSession(cls, activeSessionDate, activeSessionPeriod);
+      saveState(); render();
+      showToast(`${activeSessionDate.slice(5)} ${activeSessionPeriod}限：${ATTEND_LABELS[next]}`);
+    } else if (act === 'all-present') {
+      const cls = getActiveClass();
+      const sess = ensureSession(cls, activeSessionDate, activeSessionPeriod);
+      sess.attendance = {};
+      cls.absences = {};
+      saveState(); render(); showToast(`${activeSessionDate.slice(5)} ${activeSessionPeriod}限の全員を出席に戻しました`);
+    }
+    else if (act === 'auto-group') {
+      const size = Number(target.dataset.size) || 4, cls = getActiveClass();
+      const present = cls.seats.filter(id => id && !cls.absences[id]);
+      const keptGroups = {};
+      cls.students.forEach(st => { if (cls.absences[st.id] && cls.groups[st.id]) keptGroups[st.id] = cls.groups[st.id]; });
+      cls.groups = keptGroups; present.forEach((sid, i) => { cls.groups[sid] = (Math.floor(i / size) % 8) + 1; });
+      saveState(); render(); showToast(`出席者を隣近所${size}人で班分けしました`);
+    } else if (act === 'clear-groups') { getActiveClass().groups = {}; saveState(); render(); }
+    else if (act === 'pick-assign-student') { assigningStudentId = target.dataset.id; render(); }
+    else if (act === 'tap-empty-seat') {
+      if (seatMode === 'assign' && assigningStudentId) {
+        const cls = getActiveClass(); cls.seats[Number(target.dataset.idx)] = assigningStudentId;
+        const next = cls.students.find(s => !cls.seats.includes(s.id)); assigningStudentId = next ? next.id : null;
+        saveState(); render();
+      }
+    } else if (act === 'tap-seat') {
+      const sid = target.dataset.id, cls = getActiveClass();
+      if (seatMode === 'group') {
+        if (cls.absences[sid]) { showToast('欠席中の生徒は班に入れられません'); return; }
+        cls.groups[sid] = activeGroupNum; saveState(); render();
+      } else if (seatMode === 'submit') {
+        const sess = ensureSession(cls, activeSessionDate, activeSessionPeriod);
+        const cur = getSessionSub(cls, sid, activeSessionDate, activeSessionPeriod);
+        const next = cur === 'none' ? 'done' : cur === 'done' ? 'late' : 'none';
+        sess.submissions[sid] = next;
+        saveState(); render();
+      } else openStudentModal(sid);
+    } else if (act === 'cycle-sub') {
+      const cls = getActiveClass(), sid = target.dataset.id;
+      const sess = ensureSession(cls, activeSessionDate, activeSessionPeriod);
+      const cur = getSessionSub(cls, sid, activeSessionDate, activeSessionPeriod);
+      const next = cur === 'none' ? 'done' : cur === 'done' ? 'late' : 'none';
+      sess.submissions[sid] = next;
+      saveState(); render();
+    } else if (act === 'apply-eval') {
+      const cls = getActiveClass(), st = cls.students.find(s => s.id === target.dataset.sid), ev = state.evalButtons.find(b => b.id === target.dataset.bid);
+      if (!st || !ev) return;
+      st.points = (st.points || 0) + ev.delta;
+      ensureSession(cls, activeSessionDate, activeSessionPeriod);
+      const curEvalCid = getEffectiveClass(activeTab);
+      const h = { id: uid('h'), date: activeSessionDate, period: activeSessionPeriod, ts: new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}), classId: curEvalCid, studentId: st.id, studentName: st.name, btnId: ev.id, label: ev.label, icon: ev.icon, delta: ev.delta };
+      state.history.unshift(h); undoStack.push(h); haptic(18); saveState();
+      const titleEl = document.getElementById('studentModalTitle');
+      if (titleEl) titleEl.textContent = `${st.number}. ${st.name}（${st.points>0?'+':''}${st.points}）`;
+      render(); showToast(`${st.name}：${ev.icon}${ev.label} (${ev.delta>0?'+':''}${ev.delta})`);
+    } else if (act === 'undo-eval') {
+      const last = undoStack.pop(); if (!last) return;
+      const st = state.classes[last.classId]?.students?.find(s => s.id === last.studentId); if (st) st.points -= last.delta;
+      state.history = state.history.filter(x => x.id !== last.id); saveState(); render(); showToast('直前の評価を取り消しました');
+    } else if (act === 'undo-history-item') {
+      const h = state.history.find(x => x.id === target.dataset.id); if (!h) return;
+      const st = state.classes[h.classId]?.students?.find(s => s.id === h.studentId); if (st) st.points -= h.delta;
+      state.history = state.history.filter(x => x.id !== h.id); saveState(); render();
+    } else if (act === 'save-student-memo') {
+      const st = getActiveClass().students.find(s => s.id === target.dataset.id); if (st) st.memo = document.getElementById('stMemoInp').value || '';
+      saveState(); closeModal(); showToast('生徒メモを保存しました');
+    } else if (act === 'goto-eval-settings') { closeModal(); activeTab = 'settings'; settingsPanel = 'eval'; render(); }
+    else if (act === 'rec-view-mode') {
+      const nextView = target.dataset.mode;
+      if (nextView !== recordViewMode) setTransitionAnim(nextView === 'sessionSeat' ? 'right' : 'left');
+      recordViewMode = nextView; haptic(12); render();
+    }
+    else if (act === 'rec-sub') { recordSubTab = target.dataset.sub; render(); }
+    else if (act === 'rec-list-mode') { recordListMode = target.dataset.mode; render(); }
+    else if (act === 'pick-session') { activeSessionDate = target.dataset.date; activeSessionPeriod = Number(target.dataset.period) || 1; syncClassAbsencesForSession(getActiveClass(), activeSessionDate, activeSessionPeriod); render(); }
+    else if (act === 'set-session-today') { activeSessionDate = toDateStr(today); activeSessionPeriod = 1; syncClassAbsencesForSession(getActiveClass(), activeSessionDate, activeSessionPeriod); render(); }
+    else if (act === 'pick-test') { activeTestId = target.dataset.id; render(); }
+    else if (act === 'open-add-test') {
+      openModal(`<div class="modal-head"><h3>テスト追加</h3><button type="button" class="btn btn-sm" data-action="close-modal">×</button></div><div class="field"><label>テスト名</label><input id="newTestName" class="input"></div><div class="field"><label>満点</label><input id="newTestMax" class="input" type="number" value="100"></div><button type="button" class="btn btn-primary" style="width:100%" data-action="add-test">追加</button>`);
+    } else if (act === 'add-test') {
+      const name = (document.getElementById('newTestName').value||'').trim(); if (!name) return;
+      const t = { id: uid('tst'), grade: getGradeFromClass(state.selectedClass), name, maxScore: Number(document.getElementById('newTestMax').value)||100, targetAvg:65 };
+      state.tests.push(t); activeTestId = t.id; saveState(); closeModal(); render();
+    } else if (act === 'del-test') {
+      const delT = state.tests.find(t => t.id === target.dataset.id);
+      if (!confirm(`テスト「${delT ? delT.name : ''}」とその成績を削除しますか？（設定＞初期化・リセットの「1つ前に戻る」で復元できます）`)) return;
+      saveResetUndoSnapshot('テスト削除');
+      state.tests = state.tests.filter(t => t.id !== target.dataset.id); delete state.scores[target.dataset.id]; activeTestId = null; saveState(); render();
+    } else if (act === 'toggle-test-abs') {
+      const tid = target.dataset.test, sid = target.dataset.sid; state.scores[tid] = state.scores[tid] || {};
+      const cur = state.scores[tid][sid] || { score:null, absent:false }; cur.absent = !cur.absent; state.scores[tid][sid] = cur; saveState(); render();
+    } else if (act === 'cal-nav') {
+      calMonth += Number(target.dataset.dir); if (calMonth < 0) { calMonth = 11; calYear--; } if (calMonth > 11) { calMonth = 0; calYear++; } render();
+    } else if (act === 'pick-cal-date') { selectedDateStr = target.dataset.date; render(); }
+    else if (act === 'open-cal-memo-modal') {
+      const colors = [['#1e293b','黒'],['#dc2626','赤'],['#ea580c','オレンジ'],['#16a34a','緑'],['#2563eb','青'],['#f472b6','ピンク'],['#64748b','グレー']];
+      openModal(`<div class="modal-head"><h3>${selectedDateStr} の予定・メモ追加</h3><button type="button" class="btn btn-sm" data-action="close-modal">×</button></div>
+        <div class="field"><label>見出し（カレンダー上に表示）</label><input id="calMemoInp" class="input" type="text" placeholder="例: 会議 / 提出締切 / 行事"></div>
+        <div class="field"><label>ラベルの色</label>
+          <div class="cal-color-row" id="calColorPicker">
+            ${colors.map(([hex,label], idx) => `<button type="button" class="cal-color-opt ${idx===0?'active':''}" style="background:${hex}" data-action="pick-cal-color" data-color="${hex}" title="${label}" aria-label="${label}"></button>`).join('')}
+          </div>
+          <input type="hidden" id="calMemoColor" value="#1e293b">
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%" data-action="save-cal-memo">保存</button>`);
+    } else if (act === 'pick-cal-color') {
+      const inp = document.getElementById('calMemoColor');
+      if (inp) inp.value = target.dataset.color || '#1e293b';
+      document.querySelectorAll('#calColorPicker .cal-color-opt').forEach(b => b.classList.toggle('active', b === target));
+    } else if (act === 'save-cal-memo') {
+      const txt = (document.getElementById('calMemoInp').value||'').trim(); if (!txt) return;
+      const color = (document.getElementById('calMemoColor')?.value) || '#1e293b';
+      state.calendarMemos[selectedDateStr] = state.calendarMemos[selectedDateStr] || [];
+      state.calendarMemos[selectedDateStr].push({ id: uid('km'), text: txt, color });
+      saveState(); closeModal(); render();
+    } else if (act === 'del-cal-memo') {
+      state.calendarMemos[selectedDateStr] = (state.calendarMemos[selectedDateStr]||[]).filter(m => m.id !== target.dataset.id); saveState(); render();
+    } else if (act === 'open-swap-code') {
+      openModal(`<div class="modal-head"><h3>曜日振替コード</h3><button type="button" class="btn btn-sm" data-action="close-modal">×</button></div><div class="field"><label>例: 月123456</label><input id="swapCodeInp" class="input" value="${esc(state.calendarOverrides[selectedDateStr]?.code||'')}" placeholder="月123456"></div><button type="button" class="btn btn-primary" style="width:100%" data-action="apply-swap-code">この日に適用</button>`);
+    } else if (act === 'apply-swap-code') {
+      const code = (document.getElementById('swapCodeInp').value||'').trim(), baseDay = state.timetable[code[0]] || {}, periods = {};
+      (code.slice(1).match(/[0-8]/g) || []).forEach((n, i) => { if (baseDay[Number(n)]) periods[i+1] = { ...baseDay[Number(n)] }; });
+      state.calendarOverrides[selectedDateStr] = { code, periods }; saveState(); closeModal(); render(); showToast(`振替コード「${code}」を適用しました`);
+    } else if (act === 'open-cal-period-edit') {
+      const p = Number(target.dataset.period), cur = getDaySchedule(selectedDateStr)[p] || {};
+      openModal(`<div class="modal-head"><h3>${selectedDateStr} ${p}限を変更</h3><button type="button" class="btn btn-sm" data-action="close-modal">×</button></div><div class="field"><label>クラス</label><select id="ovClass" class="select"><option value="">（空きコマ）</option>${getAllClassIds().map(c=>`<option ${cur.classId===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label>科目</label><input id="ovSub" class="input" list="subjectList" value="${esc(cur.subject||'')}"><datalist id="subjectList">${getSubjectList().map(s=>`<option value="${esc(s)}"></option>`).join('')}</datalist></div><button type="button" class="btn btn-primary" style="width:100%" data-action="save-cal-period" data-period="${p}">変更を保存</button>`);
+    } else if (act === 'save-cal-period') {
+      const p = Number(target.dataset.period), cid = document.getElementById('ovClass').value, sub = document.getElementById('ovSub').value;
+      const curSched = { ...getDaySchedule(selectedDateStr) }; if (!cid) delete curSched[p]; else curSched[p] = { classId: cid, subject: sub };
+      state.calendarOverrides[selectedDateStr] = { code: '個別変更', periods: curSched }; saveState(); closeModal(); render();
+    } else if (act === 'move-eval') {
+      const i = Number(target.dataset.idx), j = i + Number(target.dataset.dir); if (j < 0 || j >= state.evalButtons.length) return;
+      [state.evalButtons[i], state.evalButtons[j]] = [state.evalButtons[j], state.evalButtons[i]]; saveState(); render();
+    } else if (act === 'toggle-eval-btn') {
+      const b = state.evalButtons.find(x => x.id === target.dataset.id); if (b) b.active = !b.active; saveState(); render();
+    } else if (act === 'add-eval-btn') {
+      const label = (document.getElementById('newEvLabel').value||'').trim(); if (!label) return;
+      state.evalButtons.push({ id: uid('ev'), icon: document.getElementById('newEvIcon').value||'✨', label, delta: Number(document.getElementById('newEvDelta').value)||1, active:true }); saveState(); render();
+    } else if (act === 'reset-eval-btn') { state.evalButtons = JSON.parse(JSON.stringify(DEFAULT_EVAL_BUTTONS)); saveState(); render(); }
+    else if (act === 'add-subject') {
+      const v = (document.getElementById('newSubInp')?.value || '').trim();
+      if (!v) return;
+      if (!Array.isArray(state.subjects)) state.subjects = [...SUBJECT_PRESETS];
+      if (!state.subjects.includes(v)) state.subjects.push(v);
+      saveState(); render(); showToast(`科目「${v}」を追加しました`);
+    } else if (act === 'del-subject') {
+      const targetSub = target.dataset.sub;
+      state.subjects = (Array.isArray(state.subjects) ? state.subjects : [...SUBJECT_PRESETS]).filter(s => s !== targetSub);
+      if (selectedProgressSubject === targetSub) selectedProgressSubject = state.subjects[0] || '';
+      saveState(); render(); showToast(`科目「${targetSub}」を削除しました`);
+    }
+    else if (act === 'import-roster') {
+      const lines = (document.getElementById('bulkRosterText').value||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+      if (!lines.length) { showToast('氏名を入力してください'); return; }
+      saveResetUndoSnapshot('名簿登録');
+      const cls = getActiveClass();
+      const nameKey = (n) => String(n).replace(/\s+/g, '');
+      const pool = new Map();
+      cls.students.forEach(st => {
+        const k = nameKey(st.name);
+        if (!pool.has(k)) pool.set(k, []);
+        pool.get(k).push(st);
+      });
+      const oldSeatIdx = new Map();
+      cls.seats.forEach((sid, i) => { if (sid) oldSeatIdx.set(sid, i); });
+      let matched = 0;
+      const newStudents = lines.map((name, i) => {
+        const cand = pool.get(nameKey(name));
+        const old = (cand && cand.length) ? cand.shift() : null;
+        if (old) { matched++; return { id: old.id, number: i + 1, name, points: old.points || 0, memo: old.memo || '' }; }
+        return { id: uid('st'), number: i + 1, name, points: 0, memo: '' };
+      });
+      const keepIds = new Set(newStudents.map(x => x.id));
+      // 人数が座席数を超える場合は行数を自動拡張
+      if (newStudents.length > cls.rows * cls.cols) cls.rows = Math.min(12, Math.ceil(newStudents.length / cls.cols));
+      const newSeats = Array(cls.rows * cls.cols).fill(null);
+      const unseatedList = [];
+      newStudents.forEach(st => {
+        const oi = oldSeatIdx.get(st.id);
+        if (oi !== undefined && oi < newSeats.length && !newSeats[oi]) newSeats[oi] = st.id;
+        else unseatedList.push(st);
+      });
+      unseatedList.forEach(st => {
+        const emptyIdx = newSeats.indexOf(null);
+        if (emptyIdx >= 0) newSeats[emptyIdx] = st.id;
+      });
+      const filterMap = (obj) => { const o = {}; Object.entries(obj || {}).forEach(([k, v]) => { if (keepIds.has(k)) o[k] = v; }); return o; };
+      cls.students = newStudents;
+      cls.seats = newSeats;
+      cls.groups = filterMap(cls.groups);
+      cls.absences = filterMap(cls.absences);
+      cls.absenceCount = filterMap(cls.absenceCount);
+      cls.submissions = filterMap(cls.submissions);
+      state.isSampleData = false; saveState(); render();
+      showToast(`${getEffectiveClass()} に ${lines.length}名を登録しました（${matched}名は記録を引き継ぎ）`);
+    } else if (act === 'apply-seat-size') {
+      const cls = getActiveClass();
+      const newRows = Math.min(12, Math.max(1, Number(document.getElementById('seatRowsSel').value) || cls.rows));
+      const newCols = Math.min(10, Math.max(1, Number(document.getElementById('seatColsSel').value) || cls.cols));
+      if (newRows === cls.rows && newCols === cls.cols) { showToast('座席サイズは現在の設定と同じです'); return; }
+      saveResetUndoSnapshot('座席サイズ変更');
+      const newSeats = Array(newRows * newCols).fill(null);
+      let displaced = 0;
+      cls.seats.forEach((sid, i) => {
+        if (!sid) return;
+        const r = Math.floor(i / cls.cols), c = i % cls.cols;
+        if (r < newRows && c < newCols) newSeats[r * newCols + c] = sid;
+        else displaced++;
+      });
+      cls.rows = newRows; cls.cols = newCols; cls.seats = newSeats;
+      saveState(); render();
+      showToast(`座席を ${newRows}行×${newCols}列 に変更しました${displaced ? `（${displaced}名が未配置になりました）` : ''}`);
+    } else if (act === 'reset-seats-only') {
+      if (!confirm('全座席の配置と班編成をリセットしますか？名簿・平常点は保持されます。（設定＞初期化・リセットの「1つ前に戻る」で復元できます）')) return;
+      saveResetUndoSnapshot('座席リセット');
+      const cls = getActiveClass(); cls.seats = Array(cls.rows * cls.cols).fill(null); cls.groups = {}; saveState(); render(); showToast('座席配置をリセットしました（名簿・点数は保持）');
+    } else if (act === 'save-timetable-slot') {
+      const d = document.getElementById('ttDay').value, p = Number(document.getElementById('ttPeriod').value);
+      const selSub = document.getElementById('ttSubject').value;
+      const customSub = (document.getElementById('ttSubCustom')?.value || '').trim();
+      const sub = selSub === 'その他' ? (customSub || 'その他') : selSub;
+      state.timetable[d] = state.timetable[d] || {}; state.timetable[d][p] = { classId: document.getElementById('ttClass').value, subject: sub };
+      saveState(); render(); showToast(`${d} ${p}限に登録しました`);
+    } else if (act === 'export-json') {
+      state.lastBackupAt = new Date().toISOString(); saveState();
+      downloadFile(`komalog_backup_${toDateStr(today)}.json`, JSON.stringify(state, null, 2), 'application/json'); render(); showToast('JSONバックアップを保存しました');
+    } else if (act === 'export-all-csv') {
+      let csv = '\uFEFFクラス,出席番号,氏名,平常点,欠席計,遅刻計,早退計,提出物,メモ\n';
+      ALL_CLASS_IDS.forEach(cid => { const cl = state.classes[cid]; (cl?.students||[]).forEach(st => { const tot = getAttendanceTotals(cl, st.id); csv += `${csvCell(cid)},${st.number},${csvCell(st.name)},${st.points},${tot.absent},${tot.late},${tot.early},${csvCell(getLatestSubmission(cl, st.id))},${csvCell(st.memo)}\n`; }); });
+      downloadFile(`komalog_all_${toDateStr(today)}.csv`, csv, 'text/csv;charset=utf-8'); showToast('全クラス一括CSVを出力しました');
+    } else if (act === 'open-sample-reset') { openSampleResetModal(); }
+    else if (act === 'exec-sample-reset') {
+      if (!document.getElementById('confirmSampleDel')?.checked) { showToast('確認チェックを入れてください'); return; }
+      saveResetUndoSnapshot('サンプル全消去');
+      const { settings, evalButtons, security } = state;
+      const clean = createBaseState(false); clean.settings = settings; clean.evalButtons = evalButtons; clean.security = security;
+      clean.isSampleData = false; clean.hasUserReset = true; clean.sampleBannerDismissed = true;
+      state = clean; undoStack = []; saveState(); const after = getDataCounts();
+      closeModal(); activeTab = 'settings'; settingsPanel = 'initial'; render();
+      showToast(`全消去完了・初期設定へ移動（名簿: ${after.students}名 / 座席: ${after.seats}席）`);
+    } else if (act === 'open-newyear-reset') {
+      openModal(`<div class="modal-head"><h3>新年度リセット</h3><button type="button" class="btn btn-sm" data-action="close-modal">×</button></div><div class="muted" style="margin-bottom:10px">名簿・時間割・設定は残し、平常点・欠席・提出物・進度・評価履歴のみリセットします。</div><button type="button" class="btn btn-sm" style="margin-bottom:10px" data-action="export-all-csv">事前バックアップ（一括CSV）</button><button type="button" class="btn btn-danger" style="width:100%" data-action="exec-newyear-reset">新年度リセットを実行</button>`);
+    } else if (act === 'exec-newyear-reset') {
+      saveResetUndoSnapshot('新年度リセット');
+      ALL_CLASS_IDS.forEach(cid => { const c = state.classes[cid]; c.students.forEach(s => s.points = 0); c.absences = {}; c.absenceCount = {}; c.submissions = {}; c.progress = []; c.sessionLogs = {}; });
+      state.history = []; undoStack = []; saveState(); closeModal(); render(); showToast('新年度リセットを実行しました（「1つ前に戻る」で復元可能）');
+    } else if (act === 'repair-state') {
+      state = normalizeState(state);
+      saveState();
+      activeTab = 'home';
+      render();
+      showToast('データ構造を修復しました');
+    } else if (act === 'reseed-sample') {
+      saveResetUndoSnapshot('サンプル再投入');
+      const { settings, evalButtons, security } = state;
+      const seeded = seedSampleData(createBaseState(true)); seeded.settings = settings; seeded.evalButtons = evalButtons; seeded.security = security;
+      state = seeded; saveState(); render(); showToast('サンプルデータを再投入しました（「1つ前に戻る」で復元可能）');
+    } else if (act === 'undo-reset') {
+      const snap = getResetUndoSnapshot();
+      if (!snap || !snap.data) { showToast('戻せる履歴がありません'); return; }
+      try {
+        state = normalizeState(JSON.parse(snap.data));
+        undoStack = [];
+        saveState();
+        clearResetUndoSnapshot();
+        render();
+        showToast(`「${snap.label}」の直前の状態へ戻しました`);
+      } catch {
+        showToast('復元に失敗しました');
+      }
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if (!t || !t.classList) return;
+    if (t.classList.contains('pg-subject-custom')) {
+      customProgressSubject = t.value;
+    } else if (t.classList.contains('pg-period-inp')) {
+      const rawP = Number(t.value); const p = Number.isNaN(rawP) ? 1 : Math.min(8, Math.max(0, rawP));
+      if (state.settings.syncProgressSeat !== false) {
+        activeSessionPeriod = p;
+        syncClassAbsencesForSession(getActiveClass('seat'), activeSessionDate, activeSessionPeriod);
+      }
+    }
+  });
+
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.classList && t.classList.contains('wk-sub-sel')) {
+      const wrap = document.getElementById('wkSubCustomWrap');
+      if (wrap) wrap.classList.toggle('hidden', t.value !== 'その他');
+      return;
+    }
+    if (t.classList && t.classList.contains('tt-sub-sel')) {
+      const wrap = document.getElementById('ttSubCustomWrap');
+      if (wrap) wrap.classList.toggle('hidden', t.value !== 'その他');
+      return;
+    }
+    if (t.classList.contains('pg-date-inp')) {
+      if (state.settings.syncProgressSeat !== false && t.value) {
+        activeSessionDate = t.value;
+        syncClassAbsencesForSession(getActiveClass('seat'), activeSessionDate, activeSessionPeriod);
+      }
+    } else if (t.classList.contains('pg-period-inp')) {
+      const rawP = Number(t.value); const p = Number.isNaN(rawP) ? 1 : Math.min(8, Math.max(0, rawP));
+      if (state.settings.syncProgressSeat !== false) {
+        activeSessionPeriod = p;
+        syncClassAbsencesForSession(getActiveClass('seat'), activeSessionDate, activeSessionPeriod);
+      }
+    } else if (t.classList.contains('pg-subject-sel')) {
+      selectedProgressSubject = t.value;
+      render();
+    } else if (t.classList.contains('pg-subject-custom')) {
+      customProgressSubject = t.value;
+    } else if (t.classList.contains('session-date-inp')) {
+      activeSessionDate = t.value || toDateStr(today);
+      syncClassAbsencesForSession(getActiveClass(), activeSessionDate, activeSessionPeriod);
+      render();
+    } else if (t.classList.contains('session-period-sel')) {
+      activeSessionPeriod = Number(t.value) || 1;
+      syncClassAbsencesForSession(getActiveClass(), activeSessionDate, activeSessionPeriod);
+      render();
+    } else if (t.dataset.action === 'set-period-end') {
+      state.settings.periodEnd = Number(t.value) || 6;
+      saveState(); render(); showToast(`終了時限を「${state.settings.periodEnd}限」に設定しました`);
+    } else if (t.dataset.action === 'toggle-has-sat') {
+      state.settings.hasSat = t.checked;
+      saveState(); render(); showToast(t.checked ? '土曜日を週間予定表に表示します' : '土曜日を週間予定表から非表示にしました');
+    } else if (t.dataset.action === 'toggle-has-sun') {
+      state.settings.hasSun = t.checked;
+      saveState(); render(); showToast(t.checked ? '日曜日を週間予定表に表示します' : '日曜日を週間予定表から非表示にしました');
+    } else if (t.dataset.action === 'toggle-os-motion') { state.settings.osMotionSync = t.checked; saveState(); render(); }
+    else if (t.dataset.action === 'toggle-haptic') { state.settings.haptic = t.checked; saveState(); render(); }
+    else if (t.dataset.action === 'toggle-sync-ps') {
+      state.settings.syncProgressSeat = t.checked;
+      if (t.checked) {
+        const cur = getEffectiveClass(activeTab);
+        state.selectedClass = cur; state.progressClass = cur; state.seatClass = cur;
+      }
+      saveState(); render();
+      showToast(t.checked ? '進度と座席表の連動をオンにしました' : '進度と座席表の連動をオフにしました');
+    }
+    else if (t.classList.contains('score-inp')) {
+      const tid = t.dataset.test, sid = t.dataset.sid; state.scores[tid] = state.scores[tid] || {};
+      const testObj = state.tests.find(x => x.id === tid);
+      const maxScore = testObj ? Number(testObj.maxScore) || 100 : 100;
+      if (t.value !== '') {
+        const v = Number(t.value);
+        if (!Number.isFinite(v) || v < 0 || v > maxScore) {
+          showToast(`得点は0〜${maxScore}点の範囲で入力してください`);
+          const prev = state.scores[tid][sid];
+          t.value = (prev && !prev.absent && prev.score !== null && prev.score !== undefined) ? prev.score : '';
+          return;
+        }
+      }
+      state.scores[tid][sid] = { score: t.value === '' ? null : Number(t.value), absent: false }; saveState();
+    } else if (t.id === 'importJsonFile' && t.files?.[0]) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || (!parsed.classes && !parsed.settings)) {
+            showToast('komalogのバックアップJSONではないようです。復元を中止しました');
+            return;
+          }
+          saveResetUndoSnapshot('JSON復元'); // 「1つ前に戻る」で復元前に戻せる
+          const keepSecurity = state.security; // 復元JSONのロック設定で締め出されないよう現状を保持
+          const restored = normalizeState(parsed);
+          restored.security = keepSecurity;
+          state = restored;
+          undoStack = [];
+          saveState(); render();
+          showToast('バックアップを復元しました（設定＞初期化・リセットの「1つ前に戻る」で復元前に戻せます）');
+        } catch { showToast('JSONファイルの読み込みに失敗しました'); }
+        t.value = '';
+      };
+      reader.readAsText(t.files[0]);
+    }
+  });
+
+  function enforceLock() {
+    if (!isDemo && state?.security?.enabled) {
+      appLocked = true;
+      renderLockScreen('password');
+    }
+  }
+  function refreshTodayIfChanged() {
+    const now = new Date();
+    if (toDateStr(now) === toDateStr(today)) return;
+    const oldStr = toDateStr(today);
+    today = now;
+    if (selectedDateStr === oldStr) selectedDateStr = toDateStr(now);
+    if (activeSessionDate === oldStr) activeSessionDate = toDateStr(now);
+    calYear = now.getFullYear(); calMonth = now.getMonth();
+    if (state) render();
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) enforceLock();
+    else { refreshTodayIfChanged(); if (appLocked) renderLockScreen('password'); checkForAppUpdate(false); }
+  });
+  window.addEventListener('pagehide', enforceLock);
+  window.addEventListener('pageshow', (e) => {
+    refreshTodayIfChanged();
+    if (e.persisted) enforceLock();
+  });
+  window.addEventListener('focus', refreshTodayIfChanged);
+  setInterval(refreshTodayIfChanged, 60000);
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    if (isStandaloneApp()) return;
+    deferredInstallPrompt = e;
+    render();
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    try { localStorage.removeItem(INSTALL_DISMISS_KEY); } catch {}
+    render();
+    showToast('komalogをインストールしました');
+  });
+  if (canUseServiceWorker()) {
+    let swReloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!updateApplying || swReloading) return;
+      swReloading = true;
+      location.reload();
+    });
+    registerServiceWorker();
+  }
+
+  state = loadState();
+  if (!isDemo && state.security.enabled) appLocked = true;
+  render();
+  if (loadWarning) { showToast(`⚠️ ${loadWarning}`); loadWarning = ''; }
+  resetIdleTimer();
+})();
+</script>
+</body>
+</html>
